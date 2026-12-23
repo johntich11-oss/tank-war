@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
-:root{color-scheme:light;--ink:#22330f;--cream:#f8f2d9;--sun:#ffc62b;--red:#e5402b;--blue:#1c7fd6;--line:3px solid var(--ink)}
+:root{color-scheme:light;--W:100vw;--H:100vh;--ink:#22330f;--cream:#f8f2d9;--sun:#ffc62b;--red:#e5402b;--blue:#1c7fd6;--line:3px solid var(--ink)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#8fd6f5;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 input{font:900 16px Nunito,sans-serif;color:var(--ink);background:#fff;border:var(--line);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
 .screen{position:fixed;inset:0;display:grid;place-items:safe center;padding:16px;overflow:auto}
 .panel{width:min(640px,100%);background:var(--cream);border:4px solid var(--ink);border-radius:26px;padding:22px 26px 26px;box-shadow:inset 0 3px 0 #fffdf2,0 9px 0 var(--ink),0 16px 30px #20183a40;display:grid;gap:14px}
-h1{margin:0;font-size:clamp(40px,9vw,58px);line-height:1;color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+h1{margin:0;font-size:clamp(40px,calc(var(--W)*0.09),58px);line-height:1;color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 h2{margin:0;font-size:32px;line-height:1.05}
 p{margin:0}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
@@ -45,13 +45,13 @@ h3{margin:0 0 8px;font:400 23px/1.1 'Lilita One',sans-serif;text-shadow:0 2px 0 
 .tag{display:inline-block;background:#d5e9fb;color:#123c66;border-radius:20px;padding:0 9px;margin:2px 5px 0 0;font-weight:900;font-size:13px;line-height:20px}.teams section+section .tag{background:#fde0db;color:#7d1a14}
 #lobTeams,#hostUI,#lobFoot{display:grid;gap:14px;align-content:start}#swap{justify-self:center}#lmsg{text-align:center}
 @media(min-width:900px) and (max-height:900px){#lobby .panel{width:min(1040px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 26px}#lobTop,#lobFoot{grid-column:1/-1}#lobby .wrap button{padding:6px;font-size:16px;gap:6px}#lobby .wrap canvas{width:34px;height:34px}#lobby.guest .panel{width:min(640px,100%);grid-template-columns:minmax(0,1fr)}}
-#code{font-size:clamp(38px,9vw,56px);line-height:1;letter-spacing:.02em;text-shadow:0 3px 0 #d8cfa8;user-select:text;-webkit-user-select:text}
+#code{font-size:clamp(38px,calc(var(--W)*0.09),56px);line-height:1;letter-spacing:.02em;text-shadow:0 3px 0 #d8cfa8;user-select:text;-webkit-user-select:text}
 #hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
-#turn{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--cream);border:var(--line);border-radius:14px;padding:4px 14px;max-width:46vw}
+#turn{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--cream);border:var(--line);border-radius:14px;padding:4px 14px;max-width:calc(var(--W)*0.46)}
 #who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px}#clock{font-size:26px;min-width:1.3em;text-align:center}#clock.low{color:var(--red)}
 #topr{position:absolute;top:12px;right:12px;display:flex;gap:8px}#topr button{padding:4px 10px;font-size:15px}
 #wx{position:absolute;top:68px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--cream);border:var(--line);border-radius:11px;padding:1px 11px;font-size:15px;white-space:nowrap}
-#feed{position:absolute;top:108px;left:50%;transform:translateX(-50%);color:#fff;font-size:18px;text-shadow:0 2px 0 var(--ink),0 0 5px var(--ink);text-align:center;width:min(90vw,520px);transition:opacity .4s}
+#feed{position:absolute;top:108px;left:50%;transform:translateX(-50%);color:#fff;font-size:18px;text-shadow:0 2px 0 var(--ink),0 0 5px var(--ink);text-align:center;width:min(calc(var(--W)*0.9),520px);transition:opacity .4s}
 #dock{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .pad{display:flex;gap:8px}.pad button{width:62px;height:62px;padding:0;background:var(--sun);touch-action:none}
 .pad svg{width:34px;height:34px;display:block;margin:auto}
@@ -67,23 +67,23 @@ h3{margin:0 0 8px;font:400 23px/1.1 'Lilita One',sans-serif;text-shadow:0 2px 0 
 #shopB{display:flex;align-items:center;gap:5px;background:var(--sun)}#shopB canvas{width:22px;height:22px}
 #left{display:grid;gap:8px}#skills{display:flex;gap:6px}#skills button{position:relative;width:48px;height:48px;min-height:0;padding:0;background:#e4dcff}#skills canvas{width:34px;height:34px;display:block;margin:auto}#skills i{position:absolute;right:3px;bottom:0;font:900 13px Nunito,sans-serif}#skills .hot{background:var(--red);color:#fff}#skills .on{background:var(--sun)}
 #gunN{color:#fff;font-size:17px;line-height:1;text-shadow:0 2px 0 var(--ink),0 0 4px var(--ink)}
-#shop{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--cream);border:4px solid var(--ink);border-radius:18px;padding:14px 16px 18px;display:grid;gap:10px;pointer-events:auto;box-shadow:0 6px 0 var(--ink)}
+#shop{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(var(--W) - 24px));max-height:calc(var(--H) - 24px);overflow:auto;background:var(--cream);border:4px solid var(--ink);border-radius:18px;padding:14px 16px 18px;display:grid;gap:10px;pointer-events:auto;box-shadow:0 6px 0 var(--ink)}
 #shop p{font-size:14px;line-height:1.35}#goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #goods button{display:grid;justify-items:center;gap:1px;padding:7px 3px;font-size:15px;line-height:1.2}#goods canvas{width:38px;height:38px}#goods b{font:900 15px Nunito,sans-serif;color:#8a5a00}
 #fire{width:92px;height:92px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;padding:0}
 #right{display:grid;gap:8px;justify-items:end}
 @media(max-width:920px){
  #dock{flex-wrap:wrap}#mid{order:-1;width:100%}#fire{width:76px;height:76px;font-size:22px}
- #guns button{width:52px;height:44px}#guns{gap:5px}#skills{display:grid;grid-template-columns:repeat(4,44px);gap:5px}#skills button{width:44px;height:44px}.pad{gap:6px}.pad button{width:52px;height:56px}#pass{padding:8px 10px;font-size:15px}#topr{top:64px}#turn{max-width:94vw}#feed{top:154px}
+ #guns button{width:52px;height:44px}#guns{gap:5px}#skills{display:grid;grid-template-columns:repeat(4,44px);gap:5px}#skills button{width:44px;height:44px}.pad{gap:6px}.pad button{width:52px;height:56px}#pass{padding:8px 10px;font-size:15px}#topr{top:64px}#turn{max-width:calc(var(--W)*0.94)}#feed{top:154px}
 }
-@media(max-width:560px){#goods{gap:7px}.panel{padding:18px 16px 20px}.seg{gap:7px}.join{gap:0}.wrap button{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px}.teams{gap:10px}.teams section{padding:10px 9px 13px}.man svg{width:44px;height:28px}.man{gap:6px}.seat svg{width:45px;height:28px}h3{font-size:20px}.man b{font-size:17px}.tag{padding:0 5px;margin-right:2px;font-size:11px;line-height:18px}#goods button{font-size:13px;box-shadow:0 2px 0 var(--ink)}#goods b{font-size:13px}#shop{padding:12px}.seg button{font-size:14px;padding:4px 1px}#turn{left:auto;right:12px;transform:none;max-width:62vw}#wx{left:auto;right:12px;transform:none;top:116px}}
-@media(max-height:480px){#shop{transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));padding:8px 14px 12px;gap:6px}#shop p{display:none}#goods{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#goods button{font-size:13px;padding:3px 1px;box-shadow:none}#goods canvas{width:30px;height:30px}#goods b{font-size:13px}#feed{top:100px}#wx{top:62px}#guns button{width:42px;height:36px}#guns canvas{width:28px;height:28px}#guns{gap:4px}.pad button{width:54px;height:48px}#skills{display:flex;gap:4px}#skills button{width:42px;height:38px}#skills canvas{width:28px;height:28px}#mid{gap:5px}#fire{width:72px;height:72px}#dock{flex-wrap:nowrap}#mid{order:0;width:auto}}
+@media(max-width:560px){#goods{gap:7px}.panel{padding:18px 16px 20px}.seg{gap:7px}.join{gap:0}.wrap button{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px}.teams{gap:10px}.teams section{padding:10px 9px 13px}.man svg{width:44px;height:28px}.man{gap:6px}.seat svg{width:45px;height:28px}h3{font-size:20px}.man b{font-size:17px}.tag{padding:0 5px;margin-right:2px;font-size:11px;line-height:18px}#goods button{font-size:13px;box-shadow:0 2px 0 var(--ink)}#goods b{font-size:13px}#shop{padding:12px}.seg button{font-size:14px;padding:4px 1px}#turn{left:auto;right:12px;transform:none;max-width:calc(var(--W)*0.62)}#wx{left:auto;right:12px;transform:none;top:116px}}
+@media(max-height:480px){#shop{transform:translate(-50%,-50%);width:min(640px,calc(var(--W) - 24px));padding:8px 14px 12px;gap:6px}#shop p{display:none}#goods{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#goods button{font-size:13px;padding:3px 1px;box-shadow:none}#goods canvas{width:30px;height:30px}#goods b{font-size:13px}#feed{top:100px}#wx{top:62px}#guns button{width:42px;height:36px}#guns canvas{width:28px;height:28px}#guns{gap:4px}.pad button{width:54px;height:48px}#skills{display:flex;gap:4px}#skills button{width:42px;height:38px}#skills canvas{width:28px;height:28px}#mid{gap:5px}#fire{width:72px;height:72px}#dock{flex-wrap:nowrap}#mid{order:0;width:auto}}
 .go.blue{background:linear-gradient(#4aa8f5,#1c7fd6);color:#fff;border-color:#0d4c86;box-shadow:inset 0 3px 0 #8ccbff,inset 0 -5px 0 #0d4f8f80,0 3px 0 #0d4c86}
 #online{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{display:flex;flex-direction:column;gap:10px;padding:16px;border:3px solid #c99a1c;border-radius:18px;background:#fff0bd}.card h2{font-size:26px}.card .go{margin-top:auto}.join2{border-color:#2c78bd;background:#d8ecfc}
 #joinC{text-transform:uppercase;font:400 24px 'Lilita One',sans-serif;text-align:center;letter-spacing:.06em}#joinC::placeholder{text-transform:none;letter-spacing:0;font-size:20px}
 .invited{grid-template-columns:1fr!important}#notInv{justify-self:center}summary{cursor:pointer;font:400 18px 'Lilita One',sans-serif;padding:8px 0}
 h3{display:flex;align-items:center;gap:6px;min-height:36px}h3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}h3 input{min-height:36px;padding:3px 8px}#lobby .pen{width:36px;min-height:36px;height:36px;padding:5px;flex:none;border-width:2px;border-radius:10px}.pen .ic{width:20px;height:20px}
-#zoo{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--cream);border:4px solid var(--ink);border-radius:18px;padding:14px 16px 18px;display:grid;gap:10px;pointer-events:auto;box-shadow:0 6px 0 var(--ink)}
+#zoo{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(var(--W) - 24px));max-height:calc(var(--H) - 24px);overflow:auto;background:var(--cream);border:4px solid var(--ink);border-radius:18px;padding:14px 16px 18px;display:grid;gap:10px;pointer-events:auto;box-shadow:0 6px 0 var(--ink)}
 #beasts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#beasts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px 10px}#beasts canvas{width:120px;max-width:100%;height:auto}#beasts b{font-weight:400;font-size:18px}#beasts span{font:700 14px/1.3 Nunito,sans-serif}
 @media(max-width:560px){#online{grid-template-columns:1fr}#beasts{grid-template-columns:1fr 1fr;gap:8px}#beasts span{font-size:13px}#beasts canvas{width:88px}#lobTop button{padding:8px 11px}#zoo{padding:12px}}
 @media(max-height:480px){#zoo p{display:none}#beasts canvas{width:64px}#beasts button{padding:3px 5px 6px}#beasts b{font-size:15px}#beasts span{font-size:12px;line-height:1.2}#zoo{padding:8px 12px 12px;gap:6px}}
@@ -95,7 +95,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
 @media(pointer:coarse){.touch{display:block}.keys{display:none}}
 @media(max-width:920px),(max-height:480px){
  #topr{top:12px}#moreB{display:block}#topr button{min-height:44px;padding:4px 12px}#more{display:none;position:absolute;right:0;top:52px;width:170px;gap:8px;padding:10px;background:var(--cream);border:var(--line);border-radius:14px;pointer-events:auto;z-index:3}#more.open{display:grid}
- #turn{max-width:40vw;padding:2px 12px}#wx{top:58px}#feed{top:96px;font-size:16px}
+ #turn{max-width:calc(var(--W)*0.4);padding:2px 12px}#wx{top:58px}#feed{top:96px;font-size:16px}
  #dock{flex-wrap:nowrap;align-items:flex-end;gap:10px;left:10px;right:10px;bottom:10px}#left{display:block}
  #mid{order:0;flex:1;width:auto;gap:4px;max-width:340px}#bars{gap:6px}#bars div{height:22px;line-height:16px;font-size:12px}#bars span{white-space:nowrap}
  .pad{display:grid;grid-template-columns:auto auto;gap:6px}.pad button,.pad button:not([hidden]){width:62px;height:58px}
@@ -105,18 +105,40 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
  #skills{grid-template-columns:repeat(4,minmax(0,1fr))}#guns button,#skills button{width:auto;height:auto;min-height:62px;padding:4px 2px 6px;display:grid;justify-items:center;align-content:center;gap:2px}#guns button[hidden],#skills button[hidden]{display:none}#guns canvas,#skills canvas{width:32px;height:32px}.nm{display:block;font-size:13px;line-height:1.05}#guns i,#skills i{right:5px;top:2px;bottom:auto}
  #lobFoot{position:sticky;bottom:-16px;background:var(--cream);padding:8px 0 6px;gap:8px;z-index:1}
 }
-@media(max-width:560px){#turn{left:auto;right:10px;transform:none;top:10px;max-width:48vw}#topr{top:62px;right:10px}#wx{left:auto;right:10px;transform:none;top:116px;font-size:14px}#feed{top:150px}#dock{flex-wrap:wrap;justify-content:space-between;gap:8px}#mid{order:-1;flex:none;width:100%;max-width:none;justify-items:stretch}#gunN{text-align:center}#bars{width:100%}#guns{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:40px}}
+@media(max-width:560px){#turn{left:auto;right:10px;transform:none;top:10px;max-width:calc(var(--W)*0.48)}#topr{top:62px;right:10px}#wx{left:auto;right:10px;transform:none;top:116px;font-size:14px}#feed{top:150px}#dock{flex-wrap:wrap;justify-content:space-between;gap:8px}#mid{order:-1;flex:none;width:100%;max-width:none;justify-items:stretch}#gunN{text-align:center}#bars{width:100%}#guns{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:40px}}
 @media(max-height:480px){.panel{padding:12px 18px 14px;gap:9px}h1{font-size:30px}.screen{padding:8px}#online{gap:10px}.card{padding:10px 14px;gap:6px}.card h2{font-size:21px}.card p{font-size:14px;line-height:1.25}.go{min-height:46px;font-size:20px}#lobFoot{bottom:-8px}#menu .lab:has(#nick){grid-template-columns:auto 1fr;align-items:center;gap:12px}.pad button,.pad button:not([hidden]){width:58px;height:50px}#tog button{width:62px;height:58px}#tog canvas{width:32px;height:32px}#guns button,#skills button{min-height:54px}}
 #goods .potion{order:-1;background:#ffe3ea}#goods small{font:700 12px/1.2 Nunito,sans-serif}
 @media(max-height:480px){#wx{left:auto;right:10px;transform:none;top:64px}#feed{top:60px}}
 @media(max-width:920px),(max-height:480px){#lobFoot{margin:0 -16px;padding:8px 16px 6px}}
 @media(max-width:360px){.pad button,.pad button:not([hidden]){width:47px;height:54px}#tog{width:106px}#tog button{width:50px;height:58px;font-size:12px}#fire{width:66px;height:66px;font-size:20px}#dock{gap:6px}.pad{gap:4px}#pass{font-size:12px;padding:4px 5px}#guns .nm,#skills .nm{font-size:12px}}
+.turned body{position:fixed;left:0;top:0;right:auto;bottom:auto;transform-origin:0 0}#rotM{justify-self:start;min-height:40px;font-size:15px}
+/* phones held sideways: everything fits without scrolling */
+@media(max-height:480px){
+ .panel{width:min(880px,100%);padding:10px 16px 12px;gap:8px 16px;border-radius:20px}.seg button{min-height:40px;font-size:16px;padding:3px}.wrap{gap:6px}.wrap button{min-height:38px;justify-content:center;font-size:15px!important;padding:3px!important}.wrap canvas{display:none}
+ input{min-height:42px}#menu .panel{grid-template-columns:auto minmax(0,1fr) auto}#menu .panel>*{grid-column:1/-1}#menu .panel>.bar{grid-column:1}#menu .panel>#modeS{grid-column:2/-1}#menu .panel>#rotM{grid-column:3;justify-self:end}#menu .panel>details{grid-column:1/3}
+ #menu .lab:not([hidden]){grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px}.card p{display:none}.card{padding:9px 12px 12px}#msg:empty{display:none}summary{font-size:16px;padding:6px 0}
+ #lobby .panel{width:min(880px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 16px}#lobTop{grid-column:1;grid-row:1;font-size:13px;line-height:1.1}#code{font-size:32px}#lobTop button{font-size:15px;padding:4px 10px;min-height:42px}#lobTop .ic{display:none}
+ #inv{grid-column:2;grid-row:1;flex-direction:row;align-items:center;padding:0;border:0;background:none;gap:8px}#inv b{display:none}#inv .go{min-height:42px;font-size:17px;padding:4px 14px}
+ #lobTeams,#hostUI{gap:7px;align-content:start}.teams{gap:8px}.teams section{min-height:0;padding:5px 9px 9px;border-radius:12px}h3{font-size:18px;min-height:32px;margin:0 0 3px}#lobby .pen{width:32px;min-height:32px;height:32px;padding:4px}.man svg{width:40px;height:25px}.man b{font-size:16px}.teams ul{gap:4px 7px}.seat svg{width:38px;height:24px}#swap{min-height:38px;padding:3px 14px;font-size:16px}
+ #hostUI .lab{grid-template-columns:62px minmax(0,1fr);align-items:center;font-size:14px;line-height:1.1;gap:6px}#lobFoot{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:0 -16px;padding:4px 16px 6px}#lmsg{font-size:14px;line-height:1.2;text-align:left}#lobFoot .go{min-width:230px}
+ #lobby.guest .panel{width:min(700px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#lobby.guest #lobTeams{grid-column:1/-1}
+ #right{display:flex;align-items:center;gap:8px}#pass{height:52px;width:64px;white-space:normal;line-height:1.05}#dock{gap:8px}#mid{max-width:300px}
+ #over{padding-top:8px!important}
+}
+@media(max-height:480px) and (max-width:620px){.pad button,.pad button:not([hidden]){width:50px}#tog{width:114px}#tog button{width:54px}#fire{width:66px;height:66px;font-size:20px}#pass{width:52px;font-size:12px}#bars{gap:3px}#bars div{font-size:10.5px}#lobFoot .go{min-width:190px}}
+@media(max-height:480px){
+ .screen{padding:5px 8px 9px}.panel{padding:8px 14px 9px;gap:7px 12px}.go{min-height:44px}.seg button{min-height:37px}.wrap button{min-height:35px}input{min-height:38px}#menu #mapS{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#mapS button{font-size:13px!important}
+ .card{padding:7px 12px 11px}.join2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.join2 h2,.join2 p{grid-column:1/-1}.join2 .go{padding:4px 14px}.invited .join2{grid-template-columns:1fr}#start{position:sticky;bottom:0;z-index:1}
+ #lobby .panel{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);padding-bottom:2px}#hostUI .lab{grid-template-columns:40px minmax(0,1fr);font-size:12.5px}#hostUI .seg:not(.join){gap:5px}#mapH button{font-size:13px!important}.tag.me{display:none}.man{gap:6px}.man svg{width:34px;height:22px}#lobby .tag.edit{min-height:24px}.teams section{padding:3px 8px 7px}#lobFoot{bottom:-9px}
+}
+#lobby .tag.edit{white-space:nowrap}
+@media(max-height:480px) and (max-width:700px){#bars{gap:3px}#bars div{font-size:10.5px}}
 </style></head><body>
 <canvas id="cv" aria-label="Battlefield"></canvas>
 
 <div id="hud" hidden>
   <div id="turn"><span id="who" class="big"></span><span id="clock" class="big"></span></div>
-  <div id="topr"><button id="shopB" aria-expanded="false"><canvas width="44" height="44"></canvas><span>0</span> Shop</button><button id="moreB" aria-expanded="false">Menu</button><div id="more"><button id="nameB">Name</button><button id="mute">Sound on</button><button id="full" hidden>Full screen</button><button id="quit">Leave</button></div></div>
+  <div id="topr"><button id="shopB" aria-expanded="false"><canvas width="44" height="44"></canvas><span>0</span> Shop</button><button id="moreB" aria-expanded="false">Menu</button><div id="more"><button id="nameB">Name</button><button id="mute">Sound on</button><button id="full" hidden>Full screen</button><button id="rot" hidden></button><button id="quit">Leave</button></div></div>
   <div id="wx"><span id="wxN"></span><svg id="wxA" viewBox="0 0 34 16" width="34" height="16" aria-hidden="true"><path d="M2 8h22M20 2l10 6-10 6z" fill="#22330f" stroke="#22330f" stroke-width="4" stroke-linejoin="round"/></svg><span id="wxW"></span></div>
   <div id="feed" role="status"></div>
   <div id="shop" hidden><div class="bar"><h2>Shop</h2><button id="shopX">Close</button></div><p>Hit enemies to earn coins: 1 for each point of damage, 25 more for destroying a tank.</p><div id="goods"></div></div>
@@ -152,6 +174,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
   </div>
   <p id="msg" class="err" role="alert"></p>
   <details><summary>How to play</summary><p class="touch">Hold the arrows to drive. Slide a finger anywhere on the field to aim: further from your tank means more power. Tap Fire to shoot. Bullets and Skills open your items. Pinch to zoom, and slide on the small map to look around. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Wind pushes your shots, and the aim guide does not show it.</p><p class="keys">Drive with A and D, aim with the mouse, click to fire. Pick bullets with the number keys. Skills: J jump, B booster, T teleport, F auto aim, H heal, R prehistoric animal, V animal power, G giant, X self-destruct. Q opens the shop. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Point at the small map to look around, scroll to zoom. Wind pushes your shots, and the aim guide does not show it.</p></details>
+  <button id="rotM" hidden></button>
 </div></div>
 
 <div id="lobby" class="screen" hidden><div class="panel">
@@ -172,7 +195,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
 </div></div>
 
 <div id="nameBox" class="screen" hidden><form class="panel" style="width:min(400px,100%)"><h2>Change your name</h2><input id="nameI" maxlength="10" autocomplete="off" aria-label="Your name"><div class="row" style="flex-wrap:nowrap"><button type="button" id="nameX">Cancel</button><button class="go grow">Save</button></div></form></div>
-<div id="over" class="screen" hidden style="place-items:start center;padding-top:15vh"><div class="panel" style="width:min(420px,100%);text-align:center">
+<div id="over" class="screen" hidden style="place-items:start center;padding-top:calc(var(--H)*.12)"><div class="panel" style="width:min(420px,100%);text-align:center">
   <h2 id="res"></h2><p id="resp"></p><button class="go" id="again">Play again</button><button id="home">Main menu</button>
 </div></div>
 
@@ -836,12 +859,33 @@ function watch() { // turn state changes into effects; works the same for host a
 }
 
 /* ---------- Input ---------- */
-const compact = matchMedia('(max-width:920px),(max-height:480px)'), coarse = matchMedia('(pointer:coarse)'); let dockH = 0;
+const coarse = matchMedia('(pointer:coarse)'); let dockH = 0;
+/* Phones play sideways. When the phone is held upright the page itself is turned a quarter, because iPhones do not let
+   a site lock the screen. Typing turns it back for a moment so the keyboard and the text point the same way. */
+let turned = false, typing = false, wide = store('wide') !== '0', wideTried = false;
+const compact = { get matches() { const w = turned ? innerHeight : innerWidth, h = turned ? innerWidth : innerHeight; return w <= 920 || h <= 480; } };
+const rules = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } }).filter(q => q.media && /width|height/.test(q.media.mediaText)).map(q => [q, q.media.mediaText, q.media.mediaText.replace(/width|height/g, m => m === 'width' ? 'height' : 'width')]);
+const px = e => turned ? e.clientY : e.clientX, py = e => turned ? innerWidth - e.clientX : e.clientY; // screen point to game point
+function fitScreen() {
+  const upright = coarse.matches && innerHeight > innerWidth && innerWidth < 600, on = upright && wide && !typing, w = on ? innerHeight : innerWidth, h = on ? innerWidth : innerHeight, st = document.body.style;
+  if (on !== turned) { turned = on; for (const [q, a, b] of rules) q.media.mediaText = on ? b : a; document.documentElement.classList.toggle('turned', on); }
+  document.documentElement.style.setProperty('--W', w + 'px'); document.documentElement.style.setProperty('--H', h + 'px'); st.width = on ? w + 'px' : ''; st.height = on ? h + 'px' : ''; st.transform = on ? `translateX(${h}px) rotate(90deg)` : '';
+  for (const id of ['rot', 'rotM']) { $(id).hidden = !(coarse.matches && Math.min(innerWidth, innerHeight) < 600); $(id).textContent = wide ? 'Upright view' : 'Sideways view'; }
+}
+const isText = e => e?.tagName === 'INPUT' && !e.readOnly;
+addEventListener('focusin', e => { if (isText(e.target)) { typing = true; fitScreen(); } }); addEventListener('focusout', () => setTimeout(() => { typing = isText(document.activeElement); fitScreen(); }, 60));
+addEventListener('resize', fitScreen); addEventListener('orientationchange', () => setTimeout(fitScreen, 200));
+function goWide() { // Android can really lock the screen sideways, but only in full screen and after a tap
+  if (!wide || wideTried || !coarse.matches || Math.min(innerWidth, innerHeight) >= 600 || !document.documentElement.requestFullscreen || !screen.orientation?.lock) return; wideTried = true;
+  document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).catch(() => {});
+}
+for (const id of ['rot', 'rotM']) $(id).onclick = () => { wide = !wide; store('wide', wide ? '1' : '0'); wideTried = false; if (!wide) { try { screen.orientation?.unlock?.(); } catch {} if (document.fullscreenElement) document.exitFullscreen(); } fitScreen(); };
+fitScreen();
 const cv = $('cv'), cx = cv.getContext('2d'), keys = new Set(); let VW = 0, VH = 0, mouse = null, dragging = null, padDir = 0, padUp = 0;
 let look = false; // true while the pointer is on the minimap
 const mini = () => { const mw = Math.min(360, VW * (VW < 560 ? .42 : .3)), s = mw / W; return { mw, mh: H * s, s, x: 12, y: 12 }; };
-const onMini = e => { const m = mini(); return view === 'game' && G && e.target === cv && e.clientX >= m.x - 6 && e.clientX <= m.x + m.mw + 6 && e.clientY >= m.y - 8 && e.clientY <= m.y + m.mh + (e.pointerType === 'mouse' ? 0 : 14); };
-const lookAt = e => { const m = mini(), t = cur(); look = true; pan.x = (e.clientX - m.x) / m.s - (t ? t.x : W / 2); pan.y = 0; };
+const onMini = e => { const m = mini(); return view === 'game' && G && e.target === cv && px(e) >= m.x - 6 && px(e) <= m.x + m.mw + 6 && py(e) >= m.y - 8 && py(e) <= m.y + m.mh + (e.pointerType === 'mouse' ? 0 : 14); };
+const lookAt = e => { const m = mini(), t = cur(); look = true; pan.x = (px(e) - m.x) / m.s - (t ? t.x : W / 2); pan.y = 0; };
 const lookEnd = () => { if (look) { look = false; if (!tele) pan.x = pan.y = 0; } };
 const myTurn = () => !!G && !demo && view === 'game' && G.ph === 'aim' && cur()?.o === myId;
 const KEYS = '1234567890-=';
@@ -877,31 +921,32 @@ const touches = new Map(); let aim0 = null, pinch = null, padId = null;
 const spread = () => { const [a, b] = [...touches.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
 const aimSpot = t => { const p = pivot(t), l = (20 + 300 * input.p) * cam.z; return { x: (p.x - cam.x) * cam.z + VW / 2 + Math.cos(input.a) * l, y: (p.y - cam.y) * cam.z + VH / 2 + Math.sin(input.a) * l }; };
 function touchMove(e) { // true when the touch was used for zooming or aiming
-  const q = touches.get(e.pointerId); if (!q) return false; q.x = e.clientX; q.y = e.clientY;
+  const q = touches.get(e.pointerId); if (!q) return false; q.x = px(e); q.y = py(e);
   if (pinch) { if (touches.size > 1) { const s = spread(); userZ = clamp(pinch.z * s.d / pinch.d, .4, 2.4); pan.x = pinch.px - (s.x - pinch.x) * 1.5 / cam.z; pan.y = pinch.py - (s.y - pinch.y) / cam.z; } return true; }
-  if (!aim0 || aim0.id !== e.pointerId) return false; const dx = e.clientX - aim0.x, dy = e.clientY - aim0.y;
-  if (!aim0.from && Math.hypot(dx, dy) > 7 && myTurn() && camReady) { aim0.from = aimSpot(cur()); aim0.x = e.clientX; aim0.y = e.clientY; return true; }
+  if (!aim0 || aim0.id !== e.pointerId) return false; const dx = px(e) - aim0.x, dy = py(e) - aim0.y;
+  if (!aim0.from && Math.hypot(dx, dy) > 7 && myTurn() && camReady) { aim0.from = aimSpot(cur()); aim0.x = px(e); aim0.y = py(e); return true; }
   if (aim0.from) mouse = { x: aim0.from.x + dx * .7, y: aim0.from.y + dy * .7 }; // finer than the finger, which never covers the target
   return true;
 }
 function touchEnd(e) {
   if (!touches.delete(e.pointerId)) return; if (pinch && touches.size < 2) { pinch = null; pan.x = pan.y = 0; }
-  if (aim0?.id === e.pointerId) { if (!aim0.from && e.type === 'pointerup' && camReady) mouse = { x: e.clientX, y: e.clientY }; readInput(); mouse = null; aim0 = null; }
+  if (aim0?.id === e.pointerId) { if (!aim0.from && e.type === 'pointerup' && camReady) mouse = { x: px(e), y: py(e) }; readInput(); mouse = null; aim0 = null; }
+  if (view === 'game' && e.type === 'pointerup') goWide();
 }
 cv.addEventListener('pointerdown', e => {
   sheet();
-  if (e.pointerType !== 'mouse') { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (touches.size === 2) { aim0 = dragging = mouse = null; pinch = { ...spread(), z: userZ, px: pan.x, py: pan.y }; } if (touches.size > 1) return; }
+  if (e.pointerType !== 'mouse') { touches.set(e.pointerId, { x: px(e), y: py(e) }); if (touches.size === 2) { aim0 = dragging = mouse = null; pinch = { ...spread(), z: userZ, px: pan.x, py: pan.y }; } if (touches.size > 1) return; }
   wake(); document.activeElement?.blur?.();
   if (!$('shop').hidden || !$('zoo').hidden) { toggleZoo(false); return toggleShop(false); }
   if (onMini(e)) return lookAt(e);
-  if (e.button > 0) { dragging = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; return; }
-  if (e.pointerType !== 'mouse' && !myTurn()) { dragging = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; return; }
-  if (e.pointerType !== 'mouse' && !tele) { aim0 = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
-  mouse = { x: e.clientX, y: e.clientY };
+  if (e.button > 0) { dragging = { x: px(e), y: py(e), px: pan.x, py: pan.y }; return; }
+  if (e.pointerType !== 'mouse' && !myTurn()) { dragging = { x: px(e), y: py(e), px: pan.x, py: pan.y }; return; }
+  if (e.pointerType !== 'mouse' && !tele) { aim0 = { id: e.pointerId, x: px(e), y: py(e) }; return; }
+  mouse = { x: px(e), y: py(e) };
   if (tele) { const q = field(mouse), s = spot(q.x, q.y); if (s.ok) { order([DO_TELE, s.x, s.y]); setTele(false); } if (e.pointerType !== 'mouse') mouse = null; return; }
   readInput(); if (e.pointerType === 'mouse' && camReady) doFire();
 });
-addEventListener('pointermove', e => { if (e.target === cv) boostHint = false; if (touchMove(e)) return; if (!dragging && onMini(e)) return lookAt(e); lookEnd(); if (dragging) { pan.x = dragging.px - (e.clientX - dragging.x) * 2 / cam.z; pan.y = dragging.py - (e.clientY - dragging.y) / cam.z; } else if (e.target === cv && e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', e => { if (e.target === cv) boostHint = false; if (touchMove(e)) return; if (!dragging && onMini(e)) return lookAt(e); lookEnd(); if (dragging) { pan.x = dragging.px - (px(e) - dragging.x) * 2 / cam.z; pan.y = dragging.py - (py(e) - dragging.y) / cam.z; } else if (e.target === cv && e.pointerType === 'mouse') mouse = { x: px(e), y: py(e) }; });
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { touchEnd(e); if (e.pointerId === padId || e.pointerType === 'mouse') { padDir = padUp = 0; padId = null; } if (dragging && !tele) pan.x = pan.y = 0; if (e.pointerType !== 'mouse') lookEnd(); dragging = null; });
 cv.addEventListener('contextmenu', e => e.preventDefault()); $('hud').addEventListener('contextmenu', e => e.preventDefault()); addEventListener('gesturestart', e => e.preventDefault()); // no page zoom or long-press menus while playing
 cv.addEventListener('wheel', e => { e.preventDefault(); userZ = clamp(userZ * (e.deltaY > 0 ? .9 : 1.1), .4, 1.7); }, { passive: false });
@@ -1136,7 +1181,7 @@ function tune(ms) { if (ms > 250 || document.hidden) return; slow += ms; if (++s
 let small = null, smallAt = 0, smallN = -1; // the small map keeps its own little copy of the land
 function smallLand(w, h) { const n = Math.round(w * 2); if (!small) small = document.createElement('canvas'); if (small.width !== n || smallN !== G.craters.length || small.of !== G.id || performance.now() - smallAt > 2000) { small.width = n; small.height = Math.max(1, Math.round(h * 2)); small.getContext('2d').drawImage(land, 0, 0, small.width, small.height); smallN = G.craters.length; small.of = G.id; smallAt = performance.now(); } return small; }
 function render() {
-  const dpr = Math.min(sharp, devicePixelRatio || 1), w = innerWidth, h = innerHeight; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } VW = w; VH = h;
+  const dpr = Math.min(sharp, devicePixelRatio || 1), w = turned ? innerHeight : innerWidth, h = turned ? innerWidth : innerHeight; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } VW = w; VH = h;
   const c = cx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (!G) { backdrop(c); return; }
   const k = role === 'client' ? .35 : 1;
@@ -1227,7 +1272,7 @@ function startLocal() {
   leaveNet(); demo = false; const me = { o: 'me', nm: nick() };
   newGame({ n: size, dif, map: mapSel, teams: mode === 'seat' ? [0, 1].map(s => Array.from({ length: size }, (_, i) => ({ o: 'me', nm: `${TEAM[s].n}${size > 1 ? ' ' + (i + 1) : ''}` }))) : [[me], []] }); show('game');
 }
-$('start').onclick = () => { wake(); startLocal(); };
+$('start').onclick = () => { goWide(); wake(); startLocal(); };
 $('create').onclick = () => { wake(); const a = 'abcdefghjkmnpqrstuvwxyz23456789'; enter(Array.from({ length: 5 }, () => a[rint(a.length)]).join(''), true); };
 $('join').onclick = () => { wake(); enter($('joinC').value, false); }; $('joinC').onkeydown = e => { if (e.key === 'Enter') $('join').click(); };
 for (const s of [0, 1]) { // rename a team: Enter or clicking away saves, Escape cancels
@@ -1244,7 +1289,7 @@ $('link').onclick = async () => { // phones open their share sheet, computers co
   if (navigator.share && matchMedia('(pointer: coarse)').matches) try { return await navigator.share({ title: 'Tank War', text: 'Join my Tank War room', url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); done('Link copied'); } catch { $('invU').select(); done(document.execCommand('copy') ? 'Link copied' : 'Copy it by hand'); }
 };
-$('begin').onclick = () => { if (role === 'host') hostStart(); };
+$('begin').onclick = () => { goWide(); if (role === 'host') hostStart(); };
 $('leave').onclick = $('quit').onclick = $('home').onclick = () => { leaveNet(); invite(''); toMenu(); };
 $('again').onclick = () => { if (role === 'local') startLocal(); else if (role === 'host') { G = null; net.send({ S: null, L }); show('lobby'); } };
 $('mute').onclick = e => { muted = !muted; store('mute', muted ? '1' : '0'); e.currentTarget.textContent = muted ? 'Sound off' : 'Sound on'; e.currentTarget.blur(); }; $('mute').textContent = muted ? 'Sound off' : 'Sound on';
@@ -1267,7 +1312,7 @@ function drawLobby(ps) {
   for (const s of [0, 1]) {
     const team = list.filter(p => p.s === s), rows = team.map(p => {
       const li = document.createElement('li'), box = document.createElement('div'), nm = document.createElement('b'), tags = document.createElement('div'); li.className = 'man'; nm.textContent = p.n;
-      for (const [on, t] of [[p.you, 'You'], [p.host, 'Host']]) if (on) { const e = document.createElement('span'); e.className = 'tag'; e.textContent = t; tags.append(e); }
+      for (const [on, t] of [[p.you, 'You'], [p.host, 'Host']]) if (on) { const e = document.createElement('span'); e.className = t === 'You' ? 'tag me' : 'tag'; e.textContent = t; tags.append(e); }
       if (p.you) { const e = document.createElement('button'); e.className = 'tag edit'; e.textContent = 'Edit name'; e.onclick = () => askName(true); tags.append(e); }
       box.append(nm, tags); li.append(seatPic('man', s), box); return li;
     });

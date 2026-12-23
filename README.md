@@ -5,8 +5,8 @@ A 2D multiplayer artillery tank game for the browser, from 1v1 to 5v5. Bots fill
 ## Play with friends
 
 1. Open the site, enter your name and press **Create a room**.
-2. Send friends the room code, or press the share button to copy an invite link.
-3. Friends enter the code and press **Join room**.
+2. Press **Copy link** and send it. Friends who open the link join the room straight away.
+3. Or tell friends the room code: they type it and press **Join room**.
 4. The host picks the map and team size, then presses **Start battle**.
 
 ## Run it on your computer

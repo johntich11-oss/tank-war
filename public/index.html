@@ -76,19 +76,35 @@ h3{margin:0 0 8px;font:400 23px/1.1 'Lilita One',sans-serif;text-shadow:0 2px 0 
 }
 @media(max-width:560px){#goods{gap:7px}.panel{padding:18px 16px 20px}.seg{gap:7px}.join{gap:0}.wrap button{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px}.teams{gap:10px}.teams section{padding:10px 9px 13px}.man svg{width:44px;height:28px}.man{gap:6px}.seat svg{width:45px;height:28px}h3{font-size:20px}.man b{font-size:17px}.tag{padding:0 5px;margin-right:2px;font-size:11px;line-height:18px}#goods button{font-size:13px;box-shadow:0 2px 0 var(--ink)}#goods b{font-size:13px}#shop{padding:12px}.seg button{font-size:14px;padding:4px 1px}#turn{left:auto;right:12px;transform:none;max-width:62vw}#wx{left:auto;right:12px;transform:none;top:116px}}
 @media(max-height:480px){#shop{transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));padding:8px 14px 12px;gap:6px}#shop p{display:none}#goods{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#goods button{font-size:13px;padding:3px 1px;box-shadow:none}#goods canvas{width:30px;height:30px}#goods b{font-size:13px}#feed{top:100px}#wx{top:62px}#guns button{width:42px;height:36px}#guns canvas{width:28px;height:28px}#guns{gap:4px}.pad button{width:54px;height:48px}#skills{display:flex;gap:4px}#skills button{width:42px;height:38px}#skills canvas{width:28px;height:28px}#mid{gap:5px}#fire{width:72px;height:72px}#dock{flex-wrap:nowrap}#mid{order:0;width:auto}}
+.go.blue{background:linear-gradient(#4aa8f5,#1c7fd6);color:#fff;border-color:#0d4c86;box-shadow:inset 0 3px 0 #8ccbff,inset 0 -5px 0 #0d4f8f80,0 3px 0 #0d4c86}
+#online{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{display:flex;flex-direction:column;gap:10px;padding:16px;border:3px solid #c99a1c;border-radius:18px;background:#fff0bd}.card h2{font-size:26px}.card .go{margin-top:auto}.join2{border-color:#2c78bd;background:#d8ecfc}
+#joinC{text-transform:uppercase;font:400 24px 'Lilita One',sans-serif;text-align:center;letter-spacing:.06em}#joinC::placeholder{text-transform:none;letter-spacing:0;font-size:20px}
+.invited{grid-template-columns:1fr!important}#notInv{justify-self:center}summary{cursor:pointer;font:400 18px 'Lilita One',sans-serif;padding:8px 0}
+h3{display:flex;align-items:center;gap:6px;min-height:36px}h3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}h3 input{min-height:36px;padding:3px 8px}#lobby .pen{width:36px;min-height:36px;height:36px;padding:5px;flex:none;border-width:2px;border-radius:10px}.pen .ic{width:20px;height:20px}
+#zoo{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--cream);border:4px solid var(--ink);border-radius:18px;padding:14px 16px 18px;display:grid;gap:10px;pointer-events:auto;box-shadow:0 6px 0 var(--ink)}
+#beasts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#beasts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px 10px}#beasts canvas{width:120px;max-width:100%;height:auto}#beasts b{font-weight:400;font-size:18px}#beasts span{font:700 14px/1.3 Nunito,sans-serif}
+@media(max-width:560px){#online{grid-template-columns:1fr}#beasts{grid-template-columns:1fr 1fr;gap:8px}#beasts span{font-size:13px}#beasts canvas{width:88px}#lobTop button{padding:8px 11px}#zoo{padding:12px}}
+@media(max-height:480px){#zoo p{display:none}#beasts canvas{width:64px}#beasts button{padding:3px 5px 6px}#beasts b{font-size:15px}#beasts span{font-size:12px;line-height:1.2}#zoo{padding:8px 12px 12px;gap:6px}}
+#inv{display:flex;align-items:end;gap:12px;padding:12px 14px;border:3px solid #2c78bd;border-radius:18px;background:#d8ecfc}.grow2{flex:1;min-width:0;display:grid;gap:4px}#inv input{text-overflow:ellipsis;user-select:text;-webkit-user-select:text}#inv .go{font-size:19px;min-height:46px;flex:none}
+#lobby .tag.edit{display:inline-block;min-height:26px;border:0;box-shadow:none;background:#ffd23a;color:#4d3205;cursor:pointer;font-family:Nunito,sans-serif}#nameBox{z-index:3;background:#1f2d1080}
+@media(max-width:560px){#inv{flex-direction:column;align-items:stretch}}@media(min-width:900px) and (max-height:900px){#inv{grid-column:1/-1}}
+#lobTop button{white-space:nowrap}
 </style></head><body>
 <canvas id="cv" aria-label="Battlefield"></canvas>
 
 <div id="hud" hidden>
   <div id="turn"><span id="who" class="big"></span><span id="clock" class="big"></span></div>
-  <div id="topr"><button id="shopB" aria-expanded="false"><canvas width="44" height="44"></canvas><span>0</span> Shop</button><button id="mute">Sound on</button><button id="quit">Leave</button></div>
+  <div id="topr"><button id="shopB" aria-expanded="false"><canvas width="44" height="44"></canvas><span>0</span> Shop</button><button id="nameB">Name</button><button id="mute">Sound on</button><button id="quit">Leave</button></div>
   <div id="wx"><span id="wxN"></span><svg id="wxA" viewBox="0 0 34 16" width="34" height="16" aria-hidden="true"><path d="M2 8h22M20 2l10 6-10 6z" fill="#22330f" stroke="#22330f" stroke-width="4" stroke-linejoin="round"/></svg><span id="wxW"></span></div>
   <div id="feed" role="status"></div>
   <div id="shop" hidden><div class="bar"><h2>Shop</h2><button id="shopX">Close</button></div><p>Hit enemies to earn coins: 1 for each point of damage, 25 more for destroying a tank.</p><div id="goods"></div></div>
+  <div id="zoo" hidden><div class="bar"><h2>Choose your animal</h2><button id="zooX">Close</button></div><p>Lasts 3 of your turns. Every animal takes less damage and can still shoot.</p><div id="beasts"></div></div>
   <div id="dock">
     <div id="left"><div id="skills"></div><div class="pad">
       <button id="bl" aria-label="Drive left"><svg viewBox="0 0 24 24"><path d="M15 4 6 12l9 8z" fill="#22330f"/></svg></button>
       <button id="br" aria-label="Drive right"><svg viewBox="0 0 24 24"><path d="m9 4 9 8-9 8z" fill="#22330f"/></svg></button>
+      <button id="bu" hidden aria-label="Fly up"><svg viewBox="0 0 24 24"><path d="M4 15 12 6l8 9z" fill="#22330f"/></svg></button>
+      <button id="bd" hidden aria-label="Fly down"><svg viewBox="0 0 24 24"><path d="m4 9 8 9 8-9z" fill="#22330f"/></svg></button>
     </div></div>
     <div id="mid"><div id="gunN" class="big"></div><div id="guns"></div>
       <div id="bars"><div><b id="lifeB" style="background:#4aa81e"></b><span id="lifeT"></span></div><div><b id="fuelB" style="background:#e08a00"></b><span id="fuelT"></span></div><div><b id="powB" style="background:#d63a25"></b><span id="powT"></span></div></div>
@@ -105,20 +121,23 @@ h3{margin:0 0 8px;font:400 23px/1.1 'Lilita One',sans-serif;text-shadow:0 2px 0 
   <div class="lab" id="mapL">Map<div class="seg wrap" id="mapS"></div></div>
   <div class="lab" id="difL">Bot skill<div class="seg join" id="difS"></div></div>
   <button class="go" id="start">Start battle</button>
-  <div id="online" class="lab" style="gap:12px">
-    <button class="go" id="create">Create a room</button>
-    <div class="row"><input id="joinC" class="grow" style="width:auto" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="Room code" aria-label="Room code"><button id="join">Join room</button></div>
+  <div id="online">
+    <section id="cardNew" class="card"><h2>Start a new room</h2><p>You get a code to send to your friends.</p><button class="go" id="create">Create a room</button></section>
+    <section id="cardJoin" class="card join2"><h2 id="joinH">Join a friend</h2><p id="joinP">Type the code your friend sent you.</p>
+      <input id="joinC" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Room code" aria-label="Room code"><button class="go blue" id="join">Join room</button></section>
+    <button id="notInv" hidden>Start my own room instead</button>
   </div>
   <p id="msg" class="err" role="alert"></p>
-  <p>Drive with A and D, aim with the mouse, click to fire. Pick bullets with the number keys. Skills: J jump, B booster, T teleport, F auto aim, R prehistoric animal, G giant, X self-destruct. Q opens the shop. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Point at the small map to look around, scroll to zoom. Wind pushes your shots, and the aim guide does not show it.</p>
+  <details><summary>How to play</summary><p>Drive with A and D, aim with the mouse, click to fire. Pick bullets with the number keys. Skills: J jump, B booster, T teleport, F auto aim, R prehistoric animal, V animal power, G giant, X self-destruct. Q opens the shop. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Point at the small map to look around, scroll to zoom. Wind pushes your shots, and the aim guide does not show it.</p></details>
 </div></div>
 
 <div id="lobby" class="screen" hidden><div class="panel">
   <div id="lobTop" class="bar"><div>Room code<div id="code" class="big"></div></div>
-    <div class="row" style="flex-wrap:nowrap"><button id="copy"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2"/></svg><span>Copy</span></button>
+    <div class="row" style="flex-wrap:nowrap"><button id="copy"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2"/></svg><span>Copy code</span></button>
     <claude-share hidden><button class="sq" aria-label="Share the game"><svg class="ic" viewBox="0 0 24 24"><path d="m13 4 8 7-8 7v-4c-5 0-8 1-10 5 0-7 4-11 10-11z"/></svg></button></claude-share>
-    <button id="link" class="sq" aria-label="Copy an invite link" hidden><svg class="ic" viewBox="0 0 24 24"><path d="m13 4 8 7-8 7v-4c-5 0-8 1-10 5 0-7 4-11 10-11z"/></svg></button></div></div>
-  <div id="lobTeams"><div class="teams"><section><h3>Blue team</h3><ul id="t0"></ul></section><section><h3>Red team</h3><ul id="t1"></ul></section></div>
+</div></div>
+  <div id="inv" hidden><div class="grow2"><b>Invite friends with this link</b><input id="invU" readonly aria-label="Invite link"></div><button class="go blue" id="link"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l1-1"/></svg><span>Copy link</span></button></div>
+  <div id="lobTeams"><div class="teams"><section><h3 id="h0"><span>Blue team</span><button class="pen" aria-label="Rename this team" title="Rename this team"><svg class="ic" viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg></button><input maxlength="14" autocomplete="off" aria-label="Team name" hidden></h3><ul id="t0"></ul></section><section><h3 id="h1"><span>Red team</span><button class="pen" aria-label="Rename this team" title="Rename this team"><svg class="ic" viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg></button><input maxlength="14" autocomplete="off" aria-label="Team name" hidden></h3><ul id="t1"></ul></section></div>
     <button id="swap"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span>Switch team</span></button></div>
   <div id="hostUI">
     <div class="lab">Team size<div class="seg" id="sizeH"></div></div>
@@ -129,6 +148,7 @@ h3{margin:0 0 8px;font:400 23px/1.1 'Lilita One',sans-serif;text-shadow:0 2px 0 
     <div class="row" style="flex-wrap:nowrap"><button id="leave">Leave</button><button class="go grow" id="begin"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5z" fill="currentColor"/></svg><span>Start battle</span></button></div></div>
 </div></div>
 
+<div id="nameBox" class="screen" hidden><form class="panel" style="width:min(400px,100%)"><h2>Change your name</h2><input id="nameI" maxlength="10" autocomplete="off" aria-label="Your name"><div class="row" style="flex-wrap:nowrap"><button type="button" id="nameX">Cancel</button><button class="go grow">Save</button></div></form></div>
 <div id="over" class="screen" hidden style="place-items:start center;padding-top:15vh"><div class="panel" style="width:min(420px,100%);text-align:center">
   <h2 id="res"></h2><p id="resp"></p><button class="go" id="again">Play again</button><button id="home">Main menu</button>
 </div></div>
@@ -166,7 +186,9 @@ const COIN = 30, COINS = [10, 25, 50, 100], COIN_ODDS = [.5, .8, .95, 1], COIN_S
 const GIANT_TURNS = 3, GIANT_SIZE = 1.8, GIANT_BLAST = 1.6, GIANT_DMG = 1.5; // giant tank: easier to hit, but every bullet is giant too
 const sizeOf = t => t.gt > 0 ? GIANT_SIZE : 1, big = p => G.tanks[p.o]?.gt > 0;
 const gunOf = p => { const g = GUNS[p.k]; return big(p) ? { ...g, r: Math.min(126, g.r * GIANT_BLAST), d: Math.round(g.d * GIANT_DMG) } : g; };
-const BEASTS = ['', 'T-Rex', 'Triceratops', 'Mammoth'], BEAST_TURNS = 3, RAM_DMG = 25; // beasts take half damage, use half fuel and ram enemies
+const PTERO = 4, PLESIO = 7, BEAST_TURNS = 3, RAM_DMG = 25; // animals take half damage, use half fuel and ram enemies; each also has one power per turn
+const BEASTS = [{ n: '' }, { n: 'T-Rex', p: 'Bite', d: 'Bites an enemy in front for 45 damage' }, { n: 'Triceratops', p: 'Charge', d: 'Charges far ahead and rams for 40 damage' }, { n: 'Mammoth', p: 'Stomp', d: 'Shakes the ground: hurts and throws every enemy nearby' }, { n: 'Pterodactyl', p: 'Fly', d: 'Flies anywhere, even over water, until its fuel is gone' },
+  { n: 'Raptor', p: 'Pounce', d: 'Runs twice as fast and leaps at enemies for 35 damage' }, { n: 'Ankylosaurus', p: 'Tail club', d: 'Takes only a quarter of the damage and hits both sides for 35' }, { n: 'Plesiosaur', p: 'Water jet', d: 'Swims without fuel; its jet pushes enemies away and puts out fire' }, { n: 'Giant sloth', p: 'Dig', d: 'Digs a tunnel toward your aim, through any hill' }];
 const LAVA = 4, SUB_Y = WATER + 42; // LAVA = the map whose sea destroys tanks; SUB_Y = submarine depth
 const JUMP_FUEL = 40, FIRE_DMG = 6, ACID_DMG = 9, BOOM = { r: 120, d: 90 }; // BOOM = self-destruct
 const KILL_COINS = 25; // coins: 1 per point of damage to an enemy, plus KILL_COINS for destroying one
@@ -176,7 +198,7 @@ const SHOP = [ // k = what you get, c = price in coins
   { k: AMMO + 3, n: 'Cluster x2', c: 45 }, { k: AMMO + ROCKET, n: 'Rocket', c: 55 }, { k: AMMO + 2, n: 'Mega', c: 65 },
   { k: AMMO + FLAME, n: 'Flame x2', c: 35 }, { k: AMMO + ACID, n: 'Acid x2', c: 40 }, { k: AMMO + POPPER, n: 'Bounce bombs', c: 45 },
   { k: AUTO, n: 'Auto aim', c: 45 }, { k: TELE, n: 'Teleport', c: 50 }, { k: AMMO + HOMING, n: 'Homing', c: 55 }, { k: DINO, n: 'Prehistoric', c: 60 }, { k: GIANT, n: 'Giant', c: 70 }, { k: AMMO + STRIKE, n: 'Air strike', c: 70 }];
-const DO_GIANT = 93, DO_DINO = 94, DO_AUTO = 95, DO_TELE = 96, DO_BOOM = 97, DO_JUMP = 98, USE_BOOST = 99, isCrate = o => o.k !== BARREL && o.k !== SPRING;
+const DO_GIANT = 93, DO_DINO = 94, DO_AUTO = 95, DO_TELE = 96, DO_BOOM = 97, DO_JUMP = 98, USE_BOOST = 99, DO_POWER = 92, isCrate = o => o.k !== BARREL && o.k !== SPRING;
 const TEAM = [{ n: 'Blue', c: '#2f93e8', l: '#8fd0ff', d: '#135a9c' }, { n: 'Red', c: '#ea4b32', l: '#ffab8f', d: '#96240f' }];
 const BOTS = ['Rusty', 'Bolt', 'Gizmo', 'Tango', 'Piston', 'Diesel', 'Moss', 'Clank', 'Radar', 'Sarge'];
 
@@ -334,7 +356,7 @@ function resetView() { fx.length = 0; seen.clear(); flying.clear(); followP = nu
 const say = s => { G.feed = [G.feed[0] + 1, s]; };
 
 /* ---------- Simulation (runs only on the host) ---------- */
-const pivot = t => { const u = (t.sub ? 24 : t.dz ? 34 : 20) * sizeOf(t); return { x: t.x + Math.sin(t.ang) * u, y: t.y - Math.cos(t.ang) * u }; }; // where the cannon turns
+const pivot = t => { const u = (t.sub && t.dz !== PLESIO ? 24 : t.dz ? 34 : 20) * sizeOf(t); return { x: t.x + Math.sin(t.ang) * u, y: t.y - Math.cos(t.ang) * u }; }; // where the cannon turns
 const muzzle = (t, a) => { const p = pivot(t), l = 30 * sizeOf(t); return { x: p.x + Math.cos(a) * l, y: p.y + Math.sin(a) * l }; };
 function hitTank(x, y, skip) { for (let i = 0; i < G.tanks.length; i++) { const t = G.tanks[i]; if (i !== skip && t.hp > 0 && Math.hypot(t.x - x, t.y - 12 * sizeOf(t) - y) < (t.sh ? 27 : 20) * sizeOf(t)) return t; } }
 function hitObj(x, y) { return G.objs.find(o => o.k !== SPRING && Math.hypot(o.x - x, o.y - 12 - y) < 16); }
@@ -350,17 +372,62 @@ function flight(t, a, pw, pts, wind = 0, k = t.w) { // predict where a shot land
   }
   return { x, y };
 }
-function ram(t, dir) { // a beast hits each enemy it runs into once per turn and knocks it away
-  G.rammed = G.rammed || []; G.tanks.forEach((e, i) => { if (e.s === t.s || e.hp <= 0 || e.air || G.rammed.includes(i) || Math.abs(e.x - t.x) > 40 * sizeOf(t) || Math.abs(e.y - t.y) > 40 * sizeOf(t)) return; G.rammed.push(i); hurt(e, RAM_DMG, G.tanks.indexOf(t)); if (e.hp > 0) toss(e, dir * 3, -6, 3); });
+function ram(t, dir, dmg = RAM_DMG) { // a beast hits each enemy it runs into once per turn and knocks it away
+  G.rammed = G.rammed || []; G.tanks.forEach((e, i) => { if (e.s === t.s || e.hp <= 0 || e.air || G.rammed.includes(i) || Math.abs(e.x - t.x) > 40 * sizeOf(t) || Math.abs(e.y - t.y) > 40 * sizeOf(t)) return; G.rammed.push(i); hurt(e, dmg, G.tanks.indexOf(t)); if (e.hp > 0) toss(e, dir * 3, -6, 3); });
+}
+/* ---------- Prehistoric animals: each has one power per turn, taken from how it lived ---------- */
+const facing = t => Math.cos(t.aim) < 0 ? -1 : 1;
+const foesNear = (t, range, tall, front) => G.tanks.filter(e => e.s !== t.s && e.hp > 0 && Math.abs(e.y - t.y) < tall && Math.abs(e.x - t.x) < range * sizeOf(t) && (!front || (e.x - t.x) * facing(t) > -20)).sort((a, b) => Math.abs(a.x - t.x) - Math.abs(b.x - t.x));
+const canPower = t => t.dz > 0 && t.dz !== PTERO && !G.pu && !t.air && !t.dash && !t.dig && (!t.sub || t.dz === PLESIO);
+function power(t) {
+  if (!canPower(t)) return; const f = facing(t), me = G.tanks.indexOf(t), hit = (e, n, vx, vy) => { hurt(e, n, me); if (e.hp > 0) toss(e, vx, vy, 3); }, away = e => e.x < t.x ? -1 : 1;
+  const miss = () => say(`No enemy is close enough for ${t.nm}`);
+  if (t.dz === 1) { const e = foesNear(t, 140, 110, true)[0]; if (!e) return miss(); hit(e, 45, f * 1.5, -4); } // T-Rex
+  else if (t.dz === 2) { t.dash = 105; t.dir = f; G.rammed = []; } // Triceratops
+  else if (t.dz === 3) { const l = foesNear(t, 280, 170); if (!l.length) return miss(); for (const e of l) hit(e, 24, away(e) * 2.4, -8); } // Mammoth
+  else if (t.dz === 5) { const e = foesNear(t, 460, 220, true)[0]; let v = boostSpeed(t.aim, t.pow); v = { vx: v.vx * .8, vy: Math.min(-6, v.vy * .8) };
+    if (e) { let best = 1e9; for (let vy = -5; vy >= -9; vy -= 1) for (let k = 2; k <= 26; k++) { const q = airPath(t.x, t.y, f * k * .4, vy), d = Math.hypot(q.x - e.x, q.y - e.y); if (d < best) { best = d; v = { vx: f * k * .4, vy }; } } } // lands on the nearest enemy in front
+    G.rammed = []; toss(t, v.vx, v.vy, 3); t.pounce = 1; } // Raptor
+  else if (t.dz === 6) { const l = foesNear(t, 130, 110); if (!l.length) return miss(); for (const e of l) hit(e, 35, away(e) * 4, -7); } // Ankylosaurus
+  else if (t.dz === PLESIO) { const l = foesNear(t, 460, 220, true), wet = G.haz.length; G.haz = G.haz.filter(h => h.k || Math.abs(h.x - t.x) > 460 || (h.x - t.x) * f < -60); if (!l.length && wet === G.haz.length) return miss(); if (l[0]) hit(l[0], 18, f * 6, -6.5); }
+  else { if (G.full || G.craters.length > MAX_CRATERS - 14) return say('The ground here cannot be dug any more'); t.dig = 60; t.da = t.aim; } // Giant sloth
+  G.pu = t.dz * 2 + (f > 0 ? 1 : 0);
+}
+function beastTick(t) { // charges and tunnels take a moment; true while one is going on
+  if (t.dash) {
+    const fuel = t.fuel; t.dash--; t.fuel = 99;
+    for (let i = 0; i < 3 && t.dash; i++) if (surface(t.x + t.dir * 34, Math.max(0, t.y - 60)) > t.y + 150 || !drive(t, t.dir)) t.dash = 0; // stops at cliffs
+    t.fuel = fuel; return true;
+  }
+  if (t.dig) {
+    if (--t.dig % 5 === 0) {
+      const x = clamp(t.x + Math.cos(t.da) * 27, 40, W - 40), y = clamp(t.y + Math.sin(t.da) * 27, 90, WATER - 24), rock = [0, 12, 24, 36].some(d => solid(x, y - d));
+      if (!rock && t.dig < 50) t.dig = 0; else { if (rock) crater(x, y - 16, 30); t.x = x; t.y = y; t.vy = 0; }
+    }
+    return true;
+  }
+  return false;
+}
+function flyMove(t, m, v) { // Pterodactyl: free movement in the air, paid with fuel
+  if ((!m && !v) || t.fuel <= 0) return; const x0 = t.x, y0 = t.y, free = (x, y) => !solid(x, y) && !solid(x, y - 18) && !solid(x, y - 36);
+  if (m) { t.dir = m; const nx = clamp(t.x + m * 3.4, 26, W - 26); if (free(nx, t.y)) t.x = nx; else if (free(t.x, t.y - 4)) t.y -= 4; }
+  if (v) { const ny = clamp(t.y + v * 3.2, 70, t.sub ? H : WATER - 34); if (v < 0 ? !solid(t.x, ny - 36) : !solid(t.x, ny)) t.y = ny; }
+  if (t.x === x0 && t.y === y0) { if (m) drive(t, m); } else { t.vy = 0; t.fuel = Math.max(0, t.fuel - .33); }
+}
+function glide(t) { // stays up during its own turn, then lands; over water it heads for the nearest ground
+  if (cur() === t && (G.ph === 'aim' || G.ph === 'fly')) return false;
+  if (surface(t.x, t.y) > WATER - 12) { for (let k = 10; k < W; k += 10) { const s = [-1, 1].find(s => t.x + s * k > 30 && t.x + s * k < W - 30 && surface(t.x + s * k) < WATER - 40); if (s) { t.x += s * 6; break; } } for (let i = 0; i < 12 && solid(t.x, t.y); i++) t.y--; }
+  else for (let i = 0; i < 5 && !solid(t.x, t.y + 1); i++) t.y++;
+  t.vy = 0; return true;
 }
 function drive(t, dir) {
   if (t.fuel <= 0 || t.air) return false; t.dir = dir;
   const nx = clamp(t.x + dir * SPEED, 26, W - 26); if (nx === t.x) return false;
   // any shape can be driven: small bumps are rolled over, walls and crater sides are climbed at half fuel
   let rise = 0; while (rise < H && solid(nx, t.y - rise)) rise++;
-  const wall = rise > CLIMB; t.fuel = Math.max(0, t.fuel - FUEL_USE * (wall ? .5 : 1) * (t.dz ? .5 : 1));
+  const wall = rise > CLIMB; t.fuel = Math.max(0, t.fuel - FUEL_USE * (wall ? .5 : 1) * (t.dz === PLESIO && t.sub ? 0 : t.dz === 5 ? .25 : t.dz ? .5 : 1));
   if (wall) { t.y -= CLIMB; t.vy = 0; t.hold = 1; } else { t.x = nx; t.y -= rise; if (!rise && !t.sub) for (let k = 0; k < 4 && !solid(t.x, t.y + 1); k++) t.y++; }
-  if (t.dz) ram(t, dir);
+  if (t.dz && t.dz !== PTERO) ram(t, dir, t.dash ? 40 : RAM_DMG);
   return true;
 }
 function launch(k, x, y, vx, vy, o) { G.projs.push({ id: G.uid++, k, x, y, vx, vy, o, age: 0, n: 0 }); }
@@ -372,7 +439,7 @@ function fire(t) {
   G.ph = 'fly';
 }
 function hurt(t, n, by) {
-  if (t.hp <= 0) return; if (t.dz) n = Math.ceil(n / 2); const a = Math.min(t.sh, n); const was = t.hp; t.sh -= a; t.hp = Math.max(0, t.hp - (n - a));
+  if (t.hp <= 0) return; if (t.dz) n = Math.ceil(n / (t.dz === 6 ? 4 : 2)); const a = Math.min(t.sh, n); const was = t.hp; t.sh -= a; t.hp = Math.max(0, t.hp - (n - a));
   const s = G.tanks[by]; if (s && s.s !== t.s) s.coins = Math.min(999, s.coins + a + was - t.hp + (t.hp ? 0 : KILL_COINS));
   if (t.hp <= 0) { say(t.nm + ' is destroyed'); crater(t.x, t.y - 6, 34); }
 }
@@ -442,7 +509,10 @@ const canBuy = (t, s) => t.coins >= s.c && (s.k === SHIELDBOX ? t.sh < SHIELD : 
 function act(t, a) { // shop purchases and booster use, sent by the player whose turn it is
   if (a === USE_BOOST) { if (t.bo > 0) { t.bo--; const v = boostSpeed(t.aim, t.pow); toss(t, v.vx, v.vy, 2); } return; }
   if (a === DO_GIANT) { if (t.gi > 0 && !t.gt) { t.gi--; t.gt = GIANT_TURNS; say(t.nm + ' became a giant'); } return; }
-  if (a === DO_DINO) { if (t.di > 0 && !t.dz) { t.di--; t.dz = 1 + rint(3); t.dt = BEAST_TURNS; say(`${t.nm} turned into a ${BEASTS[t.dz]}`); } return; }
+  if (a === DO_POWER) return power(t);
+  if (a === DO_DINO || (Array.isArray(a) && a[0] === DO_DINO)) { // bots get a random land animal, players choose
+    const k = a === DO_DINO ? [1, 2, 3, 5, 6][rint(5)] : num(a[1]) | 0; if (t.di > 0 && !t.dz && BEASTS[k]?.p) { t.di--; t.dz = k; t.dt = BEAST_TURNS; say(`${t.nm} turned into ${k === 6 ? 'an' : 'a'} ${BEASTS[k].n}`); } return;
+  }
   if (a === DO_AUTO) { if (t.au > 0) { t.au--; say(t.nm + ' used auto aim'); } return; }
   if (a === DO_JUMP) { if (t.fuel >= JUMP_FUEL) { t.fuel -= JUMP_FUEL; toss(t, (Math.cos(t.aim) < 0 ? -1 : 1) * 1.9, -8.5, 3); } return; }
   if (a === DO_BOOM) { say(t.nm + ' self-destructed'); t.sh = 0; const i = G.tanks.indexOf(t); explode(t.x, t.y - 10, BOOM.r, BOOM.d, i); hurt(t, 999); return; }
@@ -482,7 +552,7 @@ function nextTurn() {
   if (!alive[0] || !alive[1]) { G.ph = 'over'; G.win = alive[0] ? 0 : alive[1] ? 1 : 2; return; }
   const s = G.last = 1 - G.last, mine = G.tanks.filter(t => t.s === s);
   do G.ptr[s] = (G.ptr[s] + 1) % mine.length; while (mine[G.ptr[s]].hp <= 0);
-  const t = mine[G.ptr[s]]; G.cur = G.tanks.indexOf(t); G.turn++; G.time = TURN; G.ph = 'aim'; G.bot = null; G.qn = 0; G.rammed = []; if (t.gt && --t.gt <= 0) say(t.nm + ' shrank back'); if (t.dz && --t.dt <= 0) { t.dz = 0; say(t.nm + ' is a tank again'); }
+  const t = mine[G.ptr[s]]; G.cur = G.tanks.indexOf(t); G.turn++; G.time = TURN; G.ph = 'aim'; G.bot = null; G.qn = 0; G.rammed = []; G.pu = 0; for (const q of G.tanks) q.dash = q.dig = q.pounce = 0; if (t.gt && --t.gt <= 0) say(t.nm + ' shrank back'); if (t.dz && --t.dt <= 0) { t.dz = 0; say(t.nm + ' is a tank again'); }
   t.fuel = Math.max(FULL_TANK, t.fuel); if (Math.random() < DROP_CHANCE) dropCrate(); if (--G.wx[2] < 0) newWeather();
 }
 const endTurn = () => { G.ph = 'settle'; G.wait = 25; };
@@ -491,9 +561,12 @@ function step() {
   G.tick++; let busy = false;
   for (const t of G.tanks) {
     if (t.hp <= 0) { for (let k = 0; k < 5 && t.y <= WATER && !solid(t.x, t.y + 1); k++) t.y++; continue; } // wrecks still fall
-    if (t.air) { busy = true; if (airMove(t)) { t.air = 0; t.vx = t.vy = 0; } }
+    if (t.dig || t.dash) { busy = true; beastTick(t); }
+    if (t.dig) continue;
+    if (t.air) { busy = true; if (t.pounce) ram(t, Math.sign(t.vx) || 1, 35); if (airMove(t)) { t.air = 0; t.vx = t.vy = 0; t.pounce = 0; } }
     else if (t.hold) t.hold = 0;
     else if (t.sub) { t.vy = 0; const d = clamp(SUB_Y - t.y, -2, 2); if (d < 0 || !solid(t.x, t.y + 2)) t.y += d; if (Math.abs(SUB_Y - t.y) > 4 && !solid(t.x, t.y + 2)) busy = true; }
+    else if (t.dz === PTERO && !solid(t.x, t.y + 1)) { if (glide(t)) busy = true; }
     else if (!solid(t.x, t.y + 1)) { t.vy = Math.min(9, t.vy + .3); for (let k = 0; k < t.vy && !solid(t.x, t.y + 1); k++) t.y++; busy = true; } else t.vy = 0;
     const l = t.sub ? t.y : surface(t.x - 13, Math.max(0, t.y - 18)), r = t.sub ? t.y : surface(t.x + 13, Math.max(0, t.y - 18));
     const a = clamp(Math.atan2(clamp(r - t.y, -18, 18) - clamp(l - t.y, -18, 18), 26), -.85, .85); t.ang += (a - t.ang) * .2;
@@ -520,6 +593,7 @@ function step() {
   if (G.ph === 'aim') {
     const t = cur(); G.time--;
     if (t.hp <= 0) endTurn();
+    else if (t.dig || t.dash) { /* wait for the power to finish */ }
     else if (G.time <= 0 && !t.air) { say(t.nm + ' ran out of time and fired'); fire(t); } // every turn gets its shot
     else if (t.o === 'bot') botStep(t);
     else { const i = t.o === myId ? input : net && net.peers().find(p => p.peer === t.o)?.presence.i; if (i) obey(t, i); }
@@ -532,9 +606,9 @@ function obey(t, i) {
   if (i.k !== G.turn) return;
   t.aim = num(i.a, t.aim); t.pow = clamp(num(i.p, .5), .12, 1);
   if (i.w === 0 || t.ammo[i.w] > 0) t.w = i.w;
-  if (Array.isArray(i.q)) while (G.qn < Math.min(i.q.length, 40) && !t.air && t.hp > 0) act(t, i.q[G.qn++]);
-  if (t.air || t.hp <= 0) return; // shoot after landing
-  if (i.m === 1 || i.m === -1) drive(t, i.m);
+  if (Array.isArray(i.q)) while (G.qn < Math.min(i.q.length, 40) && !t.air && !t.dig && !t.dash && t.hp > 0) act(t, i.q[G.qn++]);
+  if (t.air || t.dig || t.dash || t.hp <= 0) return; // shoot after landing
+  const m = i.m === 1 || i.m === -1 ? i.m : 0; if (t.dz === PTERO) flyMove(t, m, i.v === 1 || i.v === -1 ? i.v : 0); else if (m) for (let k = t.dz === 5 || (t.dz === PLESIO && t.sub) ? 2 : 1; k--;) drive(t, m);
   if (i.e) endTurn(); else if (i.f) fire(t);
 }
 
@@ -555,6 +629,7 @@ function bestShot(t, k = t.w, skill = [.3, .8, 1][G.dif] ?? .8) {
 }
 function botStep(t) {
   if (t.air) return;
+  if (canPower(t) && G.bot?.st === 'plan') { const foe = foesNear(t, [0, 120, 260, 250, 0, 0, 115][t.dz] || 0, 100)[0]; if (foe) { t.aim = foe.x < t.x ? -PI * .8 : -PI * .2; act(t, DO_POWER); if (t.dash || t.hp <= 0) return; } }
   const b = G.bot || (G.bot = { st: 'think', n: 35, tries: 0 });
   if (b.st === 'think') {
     if (--b.n > 0) return;
@@ -579,7 +654,7 @@ function botStep(t) {
 const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', PH = ['settle', 'aim', 'fly', 'over'];
 const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
 function pack() {
-  return { g: G.id, sd: G.seed, n: G.n, d: G.dif, mp: G.map, u: G.turn, p: PH.indexOf(G.ph), c: G.cur, tm: G.time, w: G.win, wt: G.wait, l: G.last, q: G.ptr, id: G.uid, F: G.feed, X: G.wx, qn: G.qn, H: G.haz.map(h => [h.k, h.x, h.y, h.n, h.o]),
+  return { g: G.id, sd: G.seed, n: G.n, d: G.dif, mp: G.map, u: G.turn, p: PH.indexOf(G.ph), c: G.cur, tm: G.time, w: G.win, wt: G.wait, l: G.last, q: G.ptr, id: G.uid, F: G.feed, X: G.wx, qn: G.qn, Q: G.pu || 0, H: G.haz.map(h => [h.k, h.x, h.y, h.n, h.o]),
     T: G.tanks.map(t => [t.o, t.nm, t.s, t.hp, t.sh, Math.round(t.fuel), r1(t.x), Math.round(t.y), r2(t.ang), r3(t.aim), r3(t.pow), t.w, t.ammo.join(''), t.coins, t.bo, t.air ? [t.air, r2(t.vx), r2(t.vy)] : 0, t.tp, t.au, t.di, t.gt * 1000 + t.sub * 100 + t.dz * 10 + t.dt, t.gi]),
     O: G.objs.map(o => [o.id, o.k, Math.round(o.x), Math.round(o.y), o.c]),
     P: G.projs.map(p => [p.id, p.k, r1(p.x), r1(p.y), r2(p.vx), r2(p.vy), p.o, p.age, p.n]),
@@ -588,8 +663,8 @@ function pack() {
 function unpack(s) {
   const fresh = !G || demo || G.id !== s.g, n = clamp(num(s.n, 1) | 0, 1, 5);
   if (fresh) { demo = false; const map = clamp(num(s.mp) | 0, 0, MAPS.length - 1); buildLand(num(s.sd), n, map); G = { id: s.g, map, seed: num(s.sd), n, tanks: [], projs: [], objs: [], craters: [], tick: 0, feed: s.F, wx: [0, 0, 0] }; }
-  const old = G; Object.assign(G, { dif: num(s.d, 1), turn: s.u, ph: PH[s.p] || 'settle', cur: num(s.c, -1), time: num(s.tm), win: s.w, wait: num(s.wt), last: s.l ? 1 : 0, ptr: s.q, uid: num(s.id, 1) + 50, qn: num(s.qn) | 0, haz: (s.H || []).slice(0, 12).map(a => ({ k: a[0] ? 1 : 0, x: num(a[1]), y: num(a[2]), n: num(a[3]), o: a[4] })), feed: s.F, wx: [clamp(num(s.X?.[0]) | 0, 0, SKIES.length - 1), clamp(num(s.X?.[1]), -.05, .05), num(s.X?.[2])] });
-  G.tanks = s.T.slice(0, 10).map((a, i) => Object.assign(old.tanks[i] || { vy: 0 }, { o: String(a[0]), nm: String(a[1]).slice(0, 10), s: a[2] ? 1 : 0, hp: num(a[3]), sh: num(a[4]), fuel: num(a[5]), x: num(a[6]), y: num(a[7]), ang: num(a[8]), aim: num(a[9]), pow: num(a[10]), w: clamp(num(a[11]) | 0, 0, ARMED - 1), ammo: [...String(a[12])].map(Number), coins: num(a[13]) | 0, bo: num(a[14]) | 0, tp: num(a[16]) | 0, au: num(a[17]) | 0, di: num(a[18]) | 0, gi: num(a[20]) | 0, gt: num(a[19]) / 1000 | 0, sub: num(a[19]) % 1000 > 99 ? 1 : 0, dz: clamp(num(a[19]) % 100 / 10 | 0, 0, 3), dt: num(a[19]) % 10, air: num(a[15]?.[0]), vx: num(a[15]?.[1]), vy: num(a[15]?.[2]) }));
+  const old = G; Object.assign(G, { dif: num(s.d, 1), turn: s.u, ph: PH[s.p] || 'settle', cur: num(s.c, -1), time: num(s.tm), win: s.w, wait: num(s.wt), last: s.l ? 1 : 0, ptr: s.q, uid: num(s.id, 1) + 50, qn: num(s.qn) | 0, pu: num(s.Q) | 0, haz: (s.H || []).slice(0, 12).map(a => ({ k: a[0] ? 1 : 0, x: num(a[1]), y: num(a[2]), n: num(a[3]), o: a[4] })), feed: s.F, wx: [clamp(num(s.X?.[0]) | 0, 0, SKIES.length - 1), clamp(num(s.X?.[1]), -.05, .05), num(s.X?.[2])] });
+  G.tanks = s.T.slice(0, 10).map((a, i) => Object.assign(old.tanks[i] || { vy: 0 }, { o: String(a[0]), nm: String(a[1]).slice(0, 10), s: a[2] ? 1 : 0, hp: num(a[3]), sh: num(a[4]), fuel: num(a[5]), x: num(a[6]), y: num(a[7]), ang: num(a[8]), aim: num(a[9]), pow: num(a[10]), w: clamp(num(a[11]) | 0, 0, ARMED - 1), ammo: [...String(a[12])].map(Number), coins: num(a[13]) | 0, bo: num(a[14]) | 0, tp: num(a[16]) | 0, au: num(a[17]) | 0, di: num(a[18]) | 0, gi: num(a[20]) | 0, gt: num(a[19]) / 1000 | 0, sub: num(a[19]) % 1000 > 99 ? 1 : 0, dz: clamp(num(a[19]) % 100 / 10 | 0, 0, 8), dt: num(a[19]) % 10, air: num(a[15]?.[0]), vx: num(a[15]?.[1]), vy: num(a[15]?.[2]) }));
   G.objs = s.O.map(a => { const q = old.objs.find(o => o.id === a[0]) || { vy: 0 }; return Object.assign(q, { id: a[0], k: num(a[1]), x: num(a[2]), y: num(a[3]), c: a[4] }); });
   G.projs = s.P.map(a => { const q = old.projs.find(o => o.id === a[0]) || {}; return Object.assign(q, { id: a[0], k: clamp(num(a[1]) | 0, 0, SBOMB), x: num(a[2]), y: num(a[3]), vx: num(a[4]), vy: num(a[5]), o: a[6], age: num(a[7]), n: num(a[8]) }); });
   const c = String(s.C), k = c.length / 5 | 0; G.craters.length = Math.min(G.craters.length, k);
@@ -598,7 +673,7 @@ function unpack(s) {
 }
 
 /* ---------- Network: claude.ai rooms when hosted there, else the bundled server ---------- */
-let net = null, hostId = null, noHost = 0, lastS = null, L = { n: 1, d: 1, m: -1 }, myTeam = 0, epoch = 0, joining = false, autoTeam = false;
+let net = null, hostId = null, noHost = 0, lastS = null, L = { n: 1, d: 1, m: -1, t: [[0, ''], [0, '']] }, myTeam = 0, epoch = 0, joining = false, autoTeam = false, joined = false;
 async function connect(code) {
   if (window.claude?.use) {
     const room = await Promise.race([window.claude.use('room'), new Promise(r => setTimeout(r, 15000, null))]);
@@ -641,15 +716,20 @@ async function connect(code) {
 function dropped() { leaveNet(); toMenu('The connection to the room was lost.'); }
 function leaveNet() { if (net) net.leave(); net = null; hostId = null; role = 'local'; myId = 'me'; lastS = null; }
 async function enter(code, create) {
-  code = code.trim().toLowerCase(); if (!/^[a-z0-9]{3,12}$/.test(code)) { $('msg').textContent = 'A room code is 3 to 12 letters and numbers.'; return; }
-  if (joining) return; joining = true; $('msg').textContent = 'Connecting…'; $('create').disabled = $('join').disabled = true;
+  code = code.trim().toLowerCase(); if (!create && !code) { $('msg').textContent = 'Type the room code first, or start a new room.'; $('joinC').focus(); return; } if (!/^[a-z0-9]{3,12}$/.test(code)) { $('msg').textContent = 'A room code is 3 to 12 letters and numbers.'; return; }
+  if (joining || net) return; joining = true; $('msg').textContent = 'Connecting…'; $('create').disabled = $('join').disabled = true;
   try {
     const n = await connect(code); net = n; myId = n.id; net.code = code; role = 'client'; hostId = null; noHost = performance.now(); epoch = 0;
-    myTeam = 0; autoTeam = !create;
+    myTeam = 0; autoTeam = !create; L = { ...L, t: teamsOf() }; joined = !create;
     n.send({ nm: nick(), tm: myTeam }); if (create) beHost(); $('msg').textContent = ''; G = null; show('lobby');
   } catch (e) { $('msg').textContent = e && e.message && !e.code ? e.message : 'Could not join that room. Try again.'; }
   joining = false; $('create').disabled = $('join').disabled = false;
 }
+const clean = (s, n) => String(s).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n);
+const teamsOf = t => [0, 1].map(s => [num(t?.[s]?.[0]) | 0, clean(t?.[s]?.[1] || '', 14)]); // each team: [times renamed, name]
+const teamName = s => (net && L.t[s][1]) || TEAM[s].n + ' team';
+function renameTeam(s, name) { const v = [s, L.t[s][0] + 1, clean(name, 14)]; if (role === 'host') takeName(v); else net.send({ tn: v }); }
+function takeName(v) { const s = v[0] ? 1 : 0; if (num(v[1]) > L.t[s][0]) { L = { ...L, t: L.t.map((o, i) => i === s ? [num(v[1]) | 0, clean(v[2] || '', 14)] : o) }; net.send({ L }); } }
 function beHost() { role = 'host'; hostId = myId; epoch++; net.send({ h: epoch, L }); }
 function netTick(tick) {
   const ps = net.peers().filter(p => p.presence && p.kind !== 'agent'), hosts = ps.filter(p => p.presence.h > 0).sort((a, b) => b.presence.h - a.presence.h || (a.peer < b.peer ? -1 : 1));
@@ -658,13 +738,15 @@ function netTick(tick) {
     noHost = now; epoch = Math.max(epoch, num(h.presence.h));
     if (h.peer !== myId && role === 'host') { role = 'client'; net.send({ h: null, L: null, S: null }); }
     if (role === 'client' && h.peer !== myId) {
-      hostId = h.peer; const s = h.presence.S; if (h.presence.L) L = { n: clamp(num(h.presence.L.n, 1) | 0, 1, 5), d: clamp(num(h.presence.L.d, 1) | 0, 0, 2), m: num(h.presence.L.m, -1) | 0 };
+      hostId = h.peer; const s = h.presence.S; if (h.presence.L) L = { n: clamp(num(h.presence.L.n, 1) | 0, 1, 5), d: clamp(num(h.presence.L.d, 1) | 0, 0, 2), m: num(h.presence.L.m, -1) | 0, t: teamsOf(h.presence.L.t) };
       if (s && s !== lastS) { try { unpack(s); if (view !== 'game') show('game'); } catch (e) { console.warn('Bad state from host', e); } lastS = s; }
       else if (!s && view === 'game') { G = null; lastS = null; show('lobby'); }
     }
   } else if (now - noHost > 3000 && role === 'client' && ps.map(p => p.peer).sort()[0] === myId) {
     const live = G && !demo; beHost(); if (live) { say(nick() + ' is now hosting'); if (G.ph === 'aim' && G.time < 300) G.time = 300; }
   }
+  if (role === 'host') for (const p of ps) if (Array.isArray(p.presence.tn) && p.peer !== myId) takeName(p.presence.tn); // people rename their own team, the host keeps the names
+  if (role === 'host' && G && !demo && tick % 15 === 0) for (const t of G.tanks) { const p = ps.find(p => p.peer === t.o), v = p && clean(p.presence.nm || '', 10); if (v && v !== t.nm) { say(`${t.nm} is now ${v}`); t.nm = v; } } // new names
   if (role === 'host' && G && view === 'game') {
     if (tick % 60 === 0) for (const t of G.tanks) { // hand over tanks of people who left; give them back on return
       if (t.o !== 'bot' && !ps.some(p => p.peer === t.o)) { t.o = 'bot'; t.was = t.nm; say(t.nm + ' left, a bot takes over'); }
@@ -714,11 +796,18 @@ function watch() { // turn state changes into effects; works the same for host a
     if (t._x !== undefined && !t.air && t.hp > 0 && Math.abs(t.x - t._x) > 60) { tone(300, 1500, .35, 'sine', .25); for (const x of [[t._x, t._y], [t.x, t.y]]) for (let i = 0; i < 12; i++) fx.push({ k: 'smoke', x: x[0] + Math.cos(i) * 22, y: x[1] - 14 + Math.sin(i) * 22, vx: 0, vy: -1.6, r: 6, c: i % 2 ? '#b78cff' : '#e9dcff', t: 0, l: 34 }); } t._x = t.x; t._y = t.y; }
   if (G._f !== G.feed?.[0]) { if (G._f !== undefined) { $('feed').textContent = String(G.feed[1]).slice(0, 60); $('feed').style.opacity = 1; G._ft = 150; if (/ (got|bought) /.test(G.feed[1])) tone(520, 1040, .2, 'triangle', .22); } else $('feed').textContent = ''; G._f = G.feed?.[0]; }
   if (G._ft && !--G._ft) $('feed').style.opacity = 0;
-  if (G._u !== G.turn) { G._u = G.turn; tele = false; lock = null; armed = -1e9; pan.x = pan.y = 0; followP = null; const t = cur(); if (t) { input = { k: G.turn, m: 0, a: t.aim, p: t.pow, w: t.w, f: 0, e: 0, q: [] }; if (myTurn()) tone(660, 880, .15, 'triangle', .2); } }
+  if (G._p !== G.pu) { G._p = G.pu; const t = cur(); if (G.pu && t) {
+    const k = G.pu >> 1, f = G.pu & 1 ? 1 : -1; fx.push({ k: 'txt', x: t.x, y: t.y - 110, s: BEASTS[k]?.p + '!', c: '#c9ff8a', z: 30, t: 0, l: 80 }); tone(190, 55, .5, 'sawtooth', .3);
+    if (k === 1) { tone(800, 200, .12, 'square', .2); fx.push({ k: 'ring', x: t.x + f * 60, y: t.y - 30, r: 34, t: 0, l: 16 }); }
+    else if (k === 3) { tone(90, 30, .6, 'sine', .5); if (!calm) shake = 7; for (let i = -14; i <= 14; i++) if (i) fx.push({ k: 'dirt', x: t.x + i * 18, y: t.y - 4, vx: i / 8, vy: -4 - Math.random() * 4, r: 5, t: 0, l: 46 }); }
+    else if (k === 6) for (const s of [-1, 1]) fx.push({ k: 'ring', x: t.x + s * 66, y: t.y - 22, r: 36, t: 0, l: 18 });
+    else if (k === 7) { tone(1200, 300, .7, '', .4, true); for (let i = 0; i < 46; i++) fx.push({ k: 'smoke', x: t.x + f * (40 + i * 2), y: t.y - 52 + Math.random() * 12, vx: f * (8 + Math.random() * 18), vy: -1 + Math.random() * 2.6, r: 6, c: i % 3 ? '#7fd0ff' : '#e6f8ff', t: 0, l: 40 }); }
+  } }
+  if (G._u !== G.turn) { G._u = G.turn; tele = false; toggleZoo(false); lock = null; armed = -1e9; pan.x = pan.y = 0; followP = null; const t = cur(); if (t) { input = { k: G.turn, m: 0, a: t.aim, p: t.pow, w: t.w, f: 0, e: 0, q: [] }; if (myTurn()) tone(660, 880, .15, 'triangle', .2); } }
 }
 
 /* ---------- Input ---------- */
-const cv = $('cv'), cx = cv.getContext('2d'), keys = new Set(); let VW = 0, VH = 0, mouse = null, dragging = null, padDir = 0;
+const cv = $('cv'), cx = cv.getContext('2d'), keys = new Set(); let VW = 0, VH = 0, mouse = null, dragging = null, padDir = 0, padUp = 0;
 let look = false; // true while the pointer is on the minimap
 const mini = () => { const mw = Math.min(360, VW * .3), s = mw / W; return { mw, mh: H * s, s, x: 12, y: 12 }; };
 const onMini = e => { const m = mini(); return view === 'game' && G && e.target === cv && e.clientX >= m.x && e.clientX <= m.x + m.mw && e.clientY >= m.y && e.clientY <= m.y + m.mh; };
@@ -731,9 +820,11 @@ const order = a => { if (myTurn() && !input.f && input.q.length < 40) input.q = 
 const useBoost = () => { if (myTurn() && cur().bo > 0 && !cur().air) order(USE_BOOST); };
 const jump = () => { if (myTurn() && !cur().air && cur().fuel >= JUMP_FUEL) order(DO_JUMP); };
 const giant = () => { if (myTurn() && cur().gi > 0 && !cur().gt && !cur().air) order(DO_GIANT); };
-const beast = () => { if (myTurn() && cur().di > 0 && !cur().dz && !cur().air) order(DO_DINO); };
+const beast = () => { toggleZoo($('zoo').hidden && myTurn() && cur().di > 0 && !cur().dz && !cur().air); };
+const pickBeast = k => { if (BEASTS[k]?.p && myTurn() && cur().di > 0 && !cur().dz) { order([DO_DINO, k]); toggleZoo(false); } };
+const usePower = () => { if (myTurn() && canPower(cur())) order(DO_POWER); };
 let lock = null; // auto aim: { a, p, key, ok } while it is on, for the rest of the turn
-const solve = t => { const s = bestShot(t, input.w, 1); lock = { a: s.a, p: s.p, ok: s.v < 60, key: input.w + ':' + Math.round(t.x / 4) + ':' + t.gt }; };
+const solve = t => { const s = bestShot(t, input.w, 1); lock = { a: s.a, p: s.p, ok: s.v < 60, key: input.w + ':' + Math.round(t.x / 4) + ':' + Math.round(t.y / 8) + ':' + t.gt }; };
 const autoAim = () => { const t = cur(); if (myTurn() && !lock && t.au > 0 && !t.air) { order(DO_AUTO); solve(t); } };
 let tele = false, armed = -1e9; // tele = choosing a teleport spot; armed = time of the first self-destruct press
 const setTele = v => { tele = v && myTurn() && cur().tp > 0 && !cur().air; if (!tele) pan.x = pan.y = 0; toggleShop(false); };
@@ -743,8 +834,9 @@ const pickGun = i => { if (myTurn() && (i === 0 || cur().ammo[i] > 0)) input.w =
 function readInput() {
   if (!myTurn()) return; const t = cur();
   const l = keys.has('a') || keys.has('arrowleft'), r = keys.has('d') || keys.has('arrowright'); input.m = padDir || (r ? 1 : 0) - (l ? 1 : 0);
+  input.v = padUp || (keys.has('s') || keys.has('arrowdown') ? 1 : 0) - (keys.has('w') || keys.has('arrowup') ? 1 : 0);
   if (lock) { // re-aim after driving or changing bullets
-    if (!t.air && ticks % 12 === 0 && lock.key !== input.w + ':' + Math.round(t.x / 4) + ':' + t.gt) solve(t);
+    if (!t.air && ticks % 12 === 0 && lock.key !== input.w + ':' + Math.round(t.x / 4) + ':' + Math.round(t.y / 8) + ':' + t.gt) solve(t);
     input.a = r3(input.a + Math.atan2(Math.sin(lock.a - input.a), Math.cos(lock.a - input.a)) * .25); input.p = r3(input.p + (lock.p - input.p) * .25);
     if (input.f || Math.abs(input.p - lock.p) < .004) { input.a = lock.a; input.p = lock.p; }
   } else if (mouse && camReady && !look && !dragging && !tele) { // aim only once the camera has settled on your tank
@@ -752,7 +844,7 @@ function readInput() {
 }
 cv.addEventListener('pointerdown', e => {
   wake(); document.activeElement?.blur?.();
-  if (!$('shop').hidden) return toggleShop(false);
+  if (!$('shop').hidden || !$('zoo').hidden) { toggleZoo(false); return toggleShop(false); }
   if (onMini(e)) return lookAt(e);
   if (e.button > 0) { dragging = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; return; }
   if (e.pointerType !== 'mouse' && !myTurn()) { dragging = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y }; return; }
@@ -761,15 +853,17 @@ cv.addEventListener('pointerdown', e => {
   readInput(); if (e.pointerType === 'mouse' && camReady) doFire();
 });
 addEventListener('pointermove', e => { if (e.target === cv) boostHint = false; if (!dragging && onMini(e)) return lookAt(e); lookEnd(); if (dragging) { pan.x = dragging.px - (e.clientX - dragging.x) * 2 / cam.z; pan.y = dragging.py - (e.clientY - dragging.y) / cam.z; } else if (e.target === cv) mouse = { x: e.clientX, y: e.clientY }; });
-for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (dragging && !tele) pan.x = pan.y = 0; if (e.pointerType !== 'mouse') lookEnd(); dragging = null; padDir = 0; });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (dragging && !tele) pan.x = pan.y = 0; if (e.pointerType !== 'mouse') lookEnd(); dragging = null; padDir = padUp = 0; });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('wheel', e => { e.preventDefault(); userZ = clamp(userZ * (e.deltaY > 0 ? .9 : 1.1), .4, 1.7); }, { passive: false });
 addEventListener('keydown', e => {
-  if (view !== 'game' || e.ctrlKey || e.metaKey) return; const k = e.key.toLowerCase(); keys.add(k);
+  if (view !== 'game' || e.ctrlKey || e.metaKey || e.target.tagName === 'INPUT' || !$('nameBox').hidden) return; const k = e.key.toLowerCase(); keys.add(k);
   if (/^(arrow|\s$)/.test(k)) e.preventDefault(); if (e.repeat) return; wake();
-  if (k === ' ') doFire(); else if (k === 'e' && myTurn()) input.e = 1; else if (KEYS.includes(k)) pickGun(KEYS.indexOf(k)); else if (k === 'b') useBoost(); else if (k === 'j') jump(); else if (k === 't') setTele(!tele); else if (k === 'f') autoAim(); else if (k === 'r') beast(); else if (k === 'g') giant(); else if (k === 'escape') { setTele(false); } else if (k === 'x') boomKey(); else if (k === 'q') toggleShop();
+  if (!$('zoo').hidden && (k === 'escape' || /^[1-8]$/.test(k))) return k === 'escape' ? toggleZoo(false) : pickBeast(+k);
+  if (k === ' ') doFire(); else if (k === 'v') usePower(); else if (k === 'e' && myTurn()) input.e = 1; else if (KEYS.includes(k)) pickGun(KEYS.indexOf(k)); else if (k === 'b') useBoost(); else if (k === 'j') jump(); else if (k === 't') setTele(!tele); else if (k === 'f') autoAim(); else if (k === 'r') beast(); else if (k === 'g') giant(); else if (k === 'escape') { setTele(false); } else if (k === 'x') boomKey(); else if (k === 'q') toggleShop();
 });
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => { keys.clear(); padDir = 0; });
+for (const [id, d] of [['bu', -1], ['bd', 1]]) $(id).addEventListener('pointerdown', e => { wake(); e.preventDefault(); padUp = d; });
 for (const [id, d] of [['bl', -1], ['br', 1]]) $(id).addEventListener('pointerdown', e => { wake(); e.preventDefault(); padDir = d; });
 $('fire').onclick = e => { e.currentTarget.blur(); doFire(); }; $('pass').onclick = e => { e.currentTarget.blur(); if (myTurn()) input.e = 1; };
 
@@ -795,6 +889,7 @@ function icon(c, k, s) { // 40x40 icon centred on 0,0; k: 0-5 guns, 's' shield, 
   else if (k === 'j') { c.fillStyle = '#35b06a'; c.beginPath(); c.moveTo(0, -17); c.lineTo(13, -3); c.lineTo(5, -3); c.lineTo(5, 7); c.lineTo(-5, 7); c.lineTo(-5, -3); c.lineTo(-13, -3); c.closePath(); c.fill(); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(-12, 14); c.lineTo(12, 14); c.stroke(); }
   else if (k === 't') { for (const [s, f] of [[1, '#7a3ff0'], [.62, '#b78cff'], [.28, '#fff']]) { c.fillStyle = f; c.beginPath(); c.ellipse(0, 0, 12 * s, 17 * s, 0, 0, 7); c.fill(); if (s === 1) c.stroke(); } }
   else if (k === 'd') { c.fillStyle = '#6cbf3a'; c.beginPath(); c.moveTo(-15, 14); c.lineTo(-13, -4); c.quadraticCurveTo(-11, -15, 2, -15); c.lineTo(13, -12); c.quadraticCurveTo(18, -9, 16, -3); c.lineTo(3, -1); c.lineTo(13, 4); c.lineTo(11, 8); c.lineTo(0, 7); c.lineTo(-2, 14); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; for (const x of [5, 9, 13]) { c.beginPath(); c.moveTo(x - 2, -2); c.lineTo(x + 1.5, -2.5); c.lineTo(x, 2); c.fill(); } ball(-1, -9, 2, '#ffe36b'); }
+  else if (k === 'v') { c.lineCap = 'round'; for (const x of [-9, 0, 9]) for (const [w, f] of [[8, INK], [4, '#ff6a3a']]) { c.strokeStyle = f; c.lineWidth = w; c.beginPath(); c.moveTo(x + 5, -14); c.quadraticCurveTo(x + 2, 2, x - 5, 13); c.stroke(); } }
   else if (k === 'G') { c.fillStyle = '#ffb52b'; c.beginPath(); c.arc(1, -5, 8, PI, 0); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(6, -9); c.lineTo(17, -15); c.lineWidth = 5; c.stroke(); c.lineWidth = 2.5; c.beginPath(); c.roundRect(-15, -5, 30, 9, 3); c.fill(); c.stroke(); c.fillStyle = '#39402f'; c.beginPath(); c.roundRect(-17, 4, 34, 11, 5); c.fill(); c.stroke(); for (const x of [-10, 0, 10]) ball(x, 9, 2.6, '#a9b295'); c.fillStyle = '#e5402b'; c.beginPath(); c.moveTo(-12, -19); c.lineTo(-5, -11); c.lineTo(-9, -11); c.lineTo(-9, -7); c.lineTo(-15, -7); c.lineTo(-15, -11); c.lineTo(-19, -11); c.closePath(); c.fill(); }
   else if (k === 'a') { ball(0, 0, 14, '#fff'); c.strokeStyle = '#e5402b'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.stroke(); c.strokeStyle = INK; c.beginPath(); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(x * 8, y * 8); c.lineTo(x * 18, y * 18); } c.stroke(); c.fillStyle = '#e5402b'; c.beginPath(); c.arc(0, 0, 3, 0, 7); c.fill(); }
   else if (k === 'x') { ball(0, -3, 13, '#fff'); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(-7, 6, 14, 9, 2); c.fill(); c.stroke(); c.fillStyle = INK; for (const x of [-5, 5]) { c.beginPath(); c.arc(x, -3, 3.6, 0, 7); c.fill(); } c.fillRect(-1, 3, 2, 4); c.fillRect(-3.5, 9, 1.8, 5); c.fillRect(1.7, 9, 1.8, 5); }
@@ -841,12 +936,46 @@ function drawBeast(c, t, T, face) {
     el(-6, -22, 25, 14, T.c); leg(-14, -step, 5.5, -16, T.c); leg(12, step, 5.5, -16, T.c);
     el(19, -29, 11, 17, T.l, .25); el(29, -21, 13, 9, T.c, .2); spike(29, -29, 47, -43, 3); spike(24, -30, 38, -50, 3); spike(38, -24, 48, -31, 2.5);
     c.beginPath(); c.arc(28, -23, 2.6, 0, 7); S('#ffe36b', 1.5);
-  } else { // Mammoth
+  } else if (t.dz === 3) { // Mammoth
     leg(-20, step, 6, -16, T.d); leg(7, -step, 6, -16, T.d); c.beginPath(); c.moveTo(-30, -30); c.quadraticCurveTo(-40, -22, -36, -12); c.lineWidth = 4; c.stroke();
     el(-6, -27, 27, 17, T.c); c.beginPath(); c.moveTo(-32, -22); for (let i = 0; i < 9; i++) c.lineTo(-29 + i * 6, i % 2 ? -14 : -5); c.lineTo(20, -22); c.closePath(); S(T.d, 2); leg(-14, -step, 6, -13, T.c); leg(11, step, 6, -13, T.c);
     c.beginPath(); c.moveTo(27, -40); c.quadraticCurveTo(43, -34, 38, -16); c.quadraticCurveTo(38, -8, 46, -9); c.lineTo(46, -5); c.quadraticCurveTo(32, -3, 31, -16); c.quadraticCurveTo(31, -24, 24, -25); c.closePath(); S(T.c);
     el(20, -37, 13, 14, T.c); el(13, -35, 6, 9, T.d, .2); c.beginPath(); c.arc(20, -50, 6, PI, 0); S(T.d); c.beginPath(); c.moveTo(25, -27); c.quadraticCurveTo(34, -8, 50, -24); c.quadraticCurveTo(38, -16, 31, -29); c.closePath(); S('#fff8e2', 2);
     c.beginPath(); c.arc(25, -40, 2.6, 0, 7); S('#ffe36b', 1.5);
+  } else if (t.dz === PTERO) { // Pterodactyl
+    const q = calm || !t.up ? .15 : Math.sin(performance.now() / 95), wing = (s, f) => { c.beginPath(); c.moveTo(7, -31); c.quadraticCurveTo(-4, -44 - q * 24 * s, -26, -48 - q * 30 * s); c.lineTo(-56, -36 - q * 34 * s); c.quadraticCurveTo(-36, -31 - q * 14 * s, -30, -24 - q * 8 * s); c.quadraticCurveTo(-20, -25, -13, -19); c.closePath(); S(f); };
+    c.save(); c.translate(6, -2); wing(.8, T.d); c.restore();
+    for (const x of [-9, -3]) { c.beginPath(); c.moveTo(x, -20); if (t.up) c.lineTo(x - 15, -9); else { c.lineTo(x + 1, -8); c.lineTo(x - 2, -1); c.lineTo(x + 6, -1); } c.lineWidth = 4; c.stroke(); }
+    c.beginPath(); c.moveTo(-14, -26); c.lineTo(-27, -20); c.lineTo(-13, -18); c.closePath(); S(T.d); el(-1, -26, 16, 9, T.c, -.15);
+    c.beginPath(); c.moveTo(8, -32); c.quadraticCurveTo(15, -48, 25, -50); c.quadraticCurveTo(33, -50, 34, -44); c.lineTo(58, -38); c.lineTo(33, -36); c.quadraticCurveTo(24, -35, 14, -20); c.closePath(); S(T.c);
+    c.beginPath(); c.moveTo(27, -50); c.lineTo(6, -62); c.lineTo(19, -46); c.closePath(); S(T.l); c.beginPath(); c.moveTo(34, -40); c.lineTo(56, -38); c.lineWidth = 1.5; c.stroke(); c.beginPath(); c.arc(28, -44, 2.6, 0, 7); S('#ffe36b', 1.5);
+    wing(1, T.l);
+  } else if (t.dz === 5) { // Velociraptor
+    leg(-8, -step * 1.4, 4, -20, T.d); c.beginPath(); c.moveTo(-8, -32); c.quadraticCurveTo(-28, -30, -56, -42 + step * .5); c.quadraticCurveTo(-30, -20, -6, -18); c.closePath(); S(T.c);
+    el(0, -26, 17, 10, T.c, -.2); leg(-1, step * 1.4, 4.5, -20, T.c); c.beginPath(); c.moveTo(4 + step * 1.4, -4); c.quadraticCurveTo(11 + step * 1.4, -12, 13 + step * 1.4, -2); S('#fff8e2', 1.5);
+    c.beginPath(); c.moveTo(8, -32); c.quadraticCurveTo(14, -50, 24, -52); c.quadraticCurveTo(32, -53, 48, -44); c.lineTo(46, -40); c.lineTo(30, -39); c.lineTo(42, -36); c.lineTo(40, -33); c.lineTo(26, -34); c.quadraticCurveTo(20, -24, 12, -19); c.closePath(); S(T.c);
+    for (const [x, y] of [[14, -47], [20, -54], [10, -39]]) { c.beginPath(); c.moveTo(x + 4, y + 4); c.lineTo(x - 10, y - 5); c.lineTo(x - 1, y + 9); c.closePath(); S(T.l, 2); }
+    c.beginPath(); c.moveTo(12, -24); c.lineTo(22, -20); c.lineTo(20, -13); c.lineWidth = 3.5; c.stroke(); c.strokeStyle = T.d; c.lineWidth = 3; for (const x of [-26, -18]) { c.beginPath(); c.moveTo(x, -34); c.lineTo(x + 1, -26); c.stroke(); } c.strokeStyle = INK;
+    c.beginPath(); c.arc(30, -46, 2.7, 0, 7); S('#ffe36b', 1.5);
+  } else if (t.dz === 6) { // Ankylosaurus
+    c.beginPath(); c.moveTo(-24, -22); c.quadraticCurveTo(-40, -22, -52, -30 + step * .6); c.lineTo(-52, -24 + step * .6); c.quadraticCurveTo(-40, -13, -22, -12); c.closePath(); S(T.c); el(-54, -28 + step * .6, 9, 8, '#d8cfae');
+    leg(-19, step, 5, -12, T.d); leg(12, -step, 5, -12, T.d); el(24, -17, 13, 8, T.c, .15); el(-2, -20, 29, 13, T.c); leg(-13, -step, 5.5, -12, T.c); leg(17, step, 5.5, -12, T.c);
+    c.beginPath(); c.moveTo(-30, -19); c.quadraticCurveTo(-24, -36, -2, -36); c.quadraticCurveTo(20, -36, 27, -20); c.closePath(); S(T.d);
+    for (const [x, y] of [[-22, -30], [-13, -35], [8, -36], [17, -32], [24, -25]]) { c.beginPath(); c.moveTo(x - 5, y + 3); c.lineTo(x - 1, y - 9); c.lineTo(x + 5, y + 3); c.closePath(); S('#fff8e2', 2); }
+    for (const x of [-18, -6, 6, 17]) el(x, -24, 3.5, 2.5, T.l); c.beginPath(); c.moveTo(20, -22); c.lineTo(17, -30); c.lineTo(27, -24); c.closePath(); S('#fff8e2', 2); c.beginPath(); c.arc(29, -19, 2.5, 0, 7); S('#ffe36b', 1.5);
+  } else if (t.dz === PLESIO) { // Plesiosaur
+    const w = calm ? 0 : Math.sin(performance.now() / 260) * 4, fin = (x, y, d, f) => { c.beginPath(); c.moveTo(x - 6, y); c.quadraticCurveTo(x - 14, y + 9 + d, x - 21, y + 12 + d); c.quadraticCurveTo(x - 2, y + 14 + d * .5, x + 7, y); c.closePath(); S(f); };
+    fin(-10, -13, -w * .5, T.d); fin(19, -14, w * .5, T.d); c.beginPath(); c.moveTo(-18, -24); c.quadraticCurveTo(-34, -18, -50, -20 + w); c.quadraticCurveTo(-34, -9, -16, -9); c.closePath(); S(T.c);
+    c.beginPath(); c.moveTo(8, -30); c.quadraticCurveTo(29, -34, 29, -54 + w * .5); c.quadraticCurveTo(30, -68, 42, -67 + w * .5); c.quadraticCurveTo(52, -66 + w * .5, 57, -59 + w * .5); c.quadraticCurveTo(50, -54 + w * .5, 41, -56 + w * .5); c.quadraticCurveTo(39, -24, 16, -14); c.closePath(); S(T.c);
+    el(-1, -20, 25, 12.5, T.c); c.fillStyle = T.l; c.beginPath(); c.ellipse(1, -13, 18, 4.5, 0, 0, 7); c.fill(); fin(-4, -11, w * .5, T.c); fin(24, -12, -w * .5, T.c);
+    c.beginPath(); c.arc(43, -62 + w * .5, 2.5, 0, 7); S('#ffe36b', 1.5);
+  } else { // Giant sloth
+    leg(-17, step * .7, 7, -16, T.d); leg(9, -step * .7, 6, -16, T.d); c.beginPath(); c.moveTo(-25, -24); c.quadraticCurveTo(-41, -16, -46, -4); c.quadraticCurveTo(-30, -3, -18, -10); c.closePath(); S(T.c);
+    el(-5, -25, 25, 17, T.c, -.2); c.beginPath(); c.moveTo(-27, -19); for (let i = 0; i < 9; i++) c.lineTo(-26 + i * 5.4, i % 2 ? -14 : -6); c.lineTo(17, -20); c.closePath(); S(T.d, 2); leg(-12, -step * .7, 7, -13, T.c);
+    el(24, -39, 13, 11, T.c, .1); el(33, -36, 7, 6, T.l); c.fillStyle = INK; c.beginPath(); c.ellipse(38, -38, 2.5, 2, 0, 0, 7); c.fill(); c.beginPath(); c.arc(17, -47, 4, 0, 7); S(T.d, 2);
+    c.beginPath(); c.moveTo(9, -30); c.quadraticCurveTo(26, -27, 33 + step * .5, -17); c.lineTo(26 + step * .5, -10); c.quadraticCurveTo(16, -17, 6, -17); c.closePath(); S(T.c);
+    for (const d of [0, 5, 10]) { c.beginPath(); c.moveTo(25 + d * .7 + step * .5, -11 - d * .6); c.quadraticCurveTo(35 + d * .7 + step * .5, -7 - d * .6, 37 + d * .7 + step * .5, 2 - d * .5); c.quadraticCurveTo(29 + d * .7 + step * .5, -2 - d * .6, 25 + d * .7 + step * .5, -7 - d * .6); c.closePath(); S('#fff8e2', 1.8); }
+    c.beginPath(); c.arc(26, -42, 2.5, 0, 7); S('#ffe36b', 1.5);
   }
   c.fillStyle = '#39402f'; c.beginPath(); c.roundRect(-9, -39, 14, 8, 3); c.fill(); c.lineWidth = 2; c.stroke(); // saddle for the cannon
   c.restore(); c.lineWidth = 2.5;
@@ -857,9 +986,10 @@ function drawTank(c, t, i) {
   if (dead && t.y > WATER) return;
   c.save(); c.translate(t.rx, t.ry); c.rotate(t.ang); c.scale(Z, Z); c.lineWidth = 2.5; c.strokeStyle = INK; c.lineJoin = 'round';
   if (dead) { c.fillStyle = '#4a4a44'; c.beginPath(); c.roundRect(-24, -12, 48, 12, 6); c.fill(); c.stroke(); c.fillStyle = '#66655c'; c.beginPath(); c.moveTo(-20, -11); c.lineTo(-13, -20); c.lineTo(-4, -15); c.lineTo(5, -22); c.lineTo(19, -11); c.closePath(); c.fill(); c.stroke(); c.restore(); return; }
-  if (t.sub) drawSub(c, t, T, Math.cos(aim) < 0 ? -1 : 1);
+  t.up = !solid(t.x, t.y + 7); const wet = t.sub && t.dz !== PLESIO;
+  if (wet) drawSub(c, t, T, Math.cos(aim) < 0 ? -1 : 1);
   else if (t.dz) { drawBeast(c, t, T, Math.cos(aim) < 0 ? -1 : 1); }
-  c.save(); c.translate(0, t.sub ? -24 : t.dz ? -34 : -20); c.rotate(aim - t.ang); c.fillStyle = T.d; c.beginPath(); c.roundRect(4, -4, 27, 8, 2); c.fill(); c.stroke(); c.fillStyle = T.l; c.beginPath(); c.roundRect(25, -6, 8, 12, 2); c.fill(); c.stroke(); c.restore();
+  c.save(); c.translate(0, wet ? -24 : t.dz ? -34 : -20); c.rotate(aim - t.ang); c.fillStyle = T.d; c.beginPath(); c.roundRect(4, -4, 27, 8, 2); c.fill(); c.stroke(); c.fillStyle = T.l; c.beginPath(); c.roundRect(25, -6, 8, 12, 2); c.fill(); c.stroke(); c.restore();
   if (!t.dz && !t.sub) {
   c.fillStyle = T.c; c.beginPath(); c.arc(0, -19, 13, PI, 0); c.closePath(); c.fill(); c.stroke(); c.fillStyle = T.l; c.beginPath(); c.ellipse(-4, -26, 5, 2.5, -.4, 0, 7); c.fill();
   c.fillStyle = T.c; c.beginPath(); c.moveTo(-26, -10); c.lineTo(-20, -20); c.lineTo(20, -20); c.lineTo(26, -10); c.closePath(); c.fill(); c.stroke(); c.fillStyle = T.l; c.fillRect(-18, -18, 36, 3);
@@ -868,10 +998,21 @@ function drawTank(c, t, i) {
   }
   c.restore();
   if (t.sh > 0) { c.fillStyle = 'rgba(120,205,255,.28)'; c.strokeStyle = '#e4f7ff'; c.lineWidth = 3; c.beginPath(); c.arc(t.rx, t.ry - 14 * Z, 36 * Z, 0, 7); c.fill(); c.stroke(); }
-  const y = t.ry - (t.dz ? 84 : 68) * Z; c.textAlign = 'center'; c.lineJoin = 'round'; c.font = "15px 'Lilita One',sans-serif"; c.lineWidth = 4; c.strokeStyle = INK; c.fillStyle = '#fff';
-  const s = `${t.nm}  ${t.hp}%`; c.strokeText(s, t.rx, y); c.fillText(s, t.rx, y);
-  c.fillStyle = INK; c.fillRect(t.rx - 27, y + 5, 54, 9); c.fillStyle = T.d; c.fillRect(t.rx - 25, y + 7, 50, 5); c.fillStyle = t.hp > 30 ? '#8fe02f' : '#ffb52b'; c.fillRect(t.rx - 25, y + 7, t.hp / 2, 5); if (t.sh) { c.fillStyle = '#bfeaff'; c.fillRect(t.rx - 25, y + 12, t.sh / SHIELD * 50, 2); }
-  if (i === G.cur && G.ph === 'aim') { const b = calm ? 0 : Math.sin(performance.now() / 160) * 4; c.fillStyle = '#ffc62b'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(t.rx - 11, y - 34 + b); c.lineTo(t.rx + 11, y - 34 + b); c.lineTo(t.rx, y - 20 + b); c.closePath(); c.fill(); c.stroke(); }
+}
+/* Names keep the same size on screen at every zoom; when tanks stand close together the names stack */
+function drawLabels(c) {
+  const phone = VW < 560, z = cam.z, px = clamp(15 * z, phone ? 13 : 16, 22), h = px + 15, placed = []; c.textAlign = 'center'; c.lineJoin = 'round'; c.font = `${px}px 'Lilita One',sans-serif`;
+  const list = G.tanks.map((t, i) => ({ t, i })).filter(q => q.t.hp > 0 && q.t.rx !== undefined).sort((a, b) => (b.i === G.cur) - (a.i === G.cur) || a.t.rx - b.t.rx);
+  for (const { t, i } of list) {
+    const x = (t.rx - cam.x) * z + VW / 2, top = (t.ry - (t.dz ? 74 : 54) * (t._g || 1) - cam.y) * z + VH / 2 - 5, me = !demo && t.o === myId && mode !== 'seat', s = me ? t.nm + ' (you)' : t.nm, w = Math.max(c.measureText(s).width + 16, 62); if (x < -w || x > VW + w) continue;
+    let y = Math.min(top, VH - $('dock').offsetHeight - 26); for (let k = 0; k < 10; k++) { const q = placed.find(q => Math.abs(q.x - x) < (q.w + w) / 2 + 3 && Math.abs(q.y - y) < h + 3); if (!q) break; y = q.y - h - 4; } placed.push({ x, y, w, t, i, me, s });
+    c.strokeStyle = INK; if (top - y > 4) { c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x, top + 4); c.stroke(); }
+  }
+  for (const { x, y, w, t, i, me, s } of placed) {
+    c.fillStyle = TEAM[t.s].d; c.strokeStyle = me ? '#ffd23a' : '#fff'; c.lineWidth = me ? 3 : 2; c.beginPath(); c.roundRect(x - w / 2, y - h, w, h, 7); c.fill(); c.stroke();
+    c.fillStyle = '#fff'; c.fillText(s, x, y - h + px + 1); const bw = w - 14, by = y - 10; c.fillStyle = '#0006'; c.fillRect(x - bw / 2, by, bw, 6); c.fillStyle = t.hp > 30 ? '#8fe02f' : '#ffb52b'; c.fillRect(x - bw / 2, by, bw * t.hp / 100, 6); if (t.sh) { c.fillStyle = '#bfeaff'; c.fillRect(x - bw / 2, by, bw * t.sh / SHIELD, 2.5); }
+    if (i === G.cur && G.ph === 'aim') { const b = calm ? 0 : Math.sin(performance.now() / 160) * 3, a = y - h - 8 + b; c.fillStyle = '#ffc62b'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 11, a - 13); c.lineTo(x + 11, a - 13); c.lineTo(x, a); c.closePath(); c.fill(); c.stroke(); }
+  }
 }
 const iconOf = k => k === SHIELDBOX ? 's' : k === GAS ? 'g' : k === BOOST ? 'b' : k === TELE ? 't' : k === AUTO ? 'a' : k === DINO ? 'd' : k === GIANT ? 'G' : k - AMMO;
 function drawPool(c, h) {
@@ -982,7 +1123,7 @@ function render() {
   c.globalAlpha = 1; water(c); G.tanks.forEach((t, i) => { if (t.sub) drawTank(c, t, i); });
   if (t?.sub && mine && !t.air && !tele) boostHint && t.bo > 0 ? boostGuide(c, t) : guide(c, t);
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawWeather(c);
+  drawWeather(c); if (view === 'game') drawLabels(c);
   cv.classList.toggle('aim', mine && !!mouse);
   if (mine && mouse) { c.strokeStyle = INK; c.lineWidth = 6; const X = () => { c.beginPath(); c.arc(mouse.x, mouse.y, 14, 0, 7); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(mouse.x + a * 8, mouse.y + b * 8); c.lineTo(mouse.x + a * 21, mouse.y + b * 21); } c.stroke(); }; X(); c.strokeStyle = '#fff'; c.lineWidth = 3; X(); }
   if (view === 'game') { // minimap
@@ -990,22 +1131,39 @@ function render() {
     const oy = y + mh - H * s; c.drawImage(land, x, oy, mw, H * s); c.fillStyle = theme.sea; c.fillRect(x, oy + WATER * s, mw, 20);
     for (const o of G.objs) if (o.k) { c.fillStyle = o.k === SPRING ? '#ff4f9a' : o.k >= COIN ? '#ffc62b' : '#fff'; c.fillRect(x + o.x * s - 2, Math.max(y + 1, oy + o.y * s - 4), 4, 4); }
     G.tanks.forEach((t, i) => { if (t.hp > 0) { c.fillStyle = TEAM[t.s].c; c.strokeStyle = i === G.cur ? '#fff' : INK; c.lineWidth = 1.5; c.beginPath(); c.arc(x + t.x * s, oy + t.y * s - 3, 4, 0, 7); c.fill(); c.stroke(); } }); c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(x + (cam.x - hw) * s, y + 1, hw * 2 * s, mh - 2); c.restore(); c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y, mw, mh, 8); c.stroke();
+    c.font = "15px 'Lilita One',sans-serif"; c.textAlign = 'left'; c.lineWidth = 4; for (const s of [0, 1]) { const n = G.tanks.filter(t => t.s === s && t.hp > 0).length, q = `${teamName(s)}: ${n}`, ty = (VW <= 920 ? 124 : y + mh + 20) + s * 19; c.strokeText(q, x + 2, ty); c.fillStyle = TEAM[s].l; c.fillText(q, x + 2, ty); }
   }
 }
 
 /* ---------- Screens ---------- */
 let mapSel = -1, view = 'menu', mode = store('mode') || 'online', size = clamp(+store('size') || 1, 1, 5), dif = clamp(+(store('dif') ?? 1), 0, 2);
-const nick = () => { const s = $('nick').value.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, 10) || 'Player'; return s; };
-function show(v) { view = v; for (const s of ['menu', 'lobby']) $(s).hidden = v !== s; $('hud').hidden = v !== 'game'; $('over').hidden = true; toggleShop(false); keys.clear(); padDir = 0; if (v === 'lobby') { lobbySig = ''; $('link').hidden = !!window.claude?.use || !navigator.clipboard; $('code').textContent = net.code.toUpperCase(); if (net) drawLobby(net.peers()); if (!G) startDemo(); } }
+const guest = 'Player ' + (10 + rint(90)); // name for people who have not typed one yet
+const inviteUrl = () => `${location.origin}${location.pathname}#${net.code.toUpperCase()}`;
+const nick = () => { return clean($('nick').value, 10) || guest; };
+function show(v) { view = v; for (const s of ['menu', 'lobby']) $(s).hidden = v !== s; $('hud').hidden = v !== 'game'; $('over').hidden = true; toggleZoo(false); toggleShop(false); askName(false); keys.clear(); padDir = 0; if (v === 'lobby') { lobbySig = ''; $('inv').hidden = !!window.claude?.use; $('invU').value = inviteUrl(); if (!window.claude?.use) history.replaceState(null, '', '#' + net.code.toUpperCase()); $('code').textContent = net.code.toUpperCase(); if (net) drawLobby(net.peers()); if (!G) startDemo(); } }
 function startDemo() { demo = true; newGame({ n: 3, dif: 1, teams: [[], []] }); $('feed').textContent = ''; }
 function toMenu(m) { $('msg').textContent = m || ''; startDemo(); show('menu'); }
 function seg(id, opts, get, set) { const el = $(id); el.replaceChildren(...opts.map(([v, t, pic]) => { const b = document.createElement('button'), s = document.createElement('span'); s.textContent = t; if (pic) { const q = document.createElement('canvas'); pic(q, v); b.append(q); } b.append(s); b.type = 'button'; b.onclick = () => { set(v); draw(); }; b.v = v; return b; })); const draw = () => [...el.children].forEach(b => b.setAttribute('aria-pressed', b.v === get())); draw(); return draw; }
 const SIZES = [1, 2, 3, 4, 5].map(i => [i, `${i}v${i}`]), PICK = [[-1, 'Random', mapPic], ...MAPS.map((m, i) => [i, m.n, mapPic])], DIFS = [[0, 'Easy'], [1, 'Normal'], [2, 'Hard']];
 function menuMode() { $('online').hidden = mode !== 'online'; $('start').hidden = $('sizeL').hidden = $('mapL').hidden = mode === 'online'; $('difL').hidden = mode !== 'bots'; }
-seg('modeS', [['online', 'Online'], ['bots', 'Versus bots'], ['seat', 'One computer']], () => mode, v => { mode = v; store('mode', v); $('msg').textContent = ''; menuMode(); }); menuMode();
+const drawMode = seg('modeS', [['online', 'Play online'], ['bots', 'Play bots'], ['seat', 'Same computer']], () => mode, v => { mode = v; store('mode', v); $('msg').textContent = ''; menuMode(); }); menuMode();
 seg('mapS', PICK, () => mapSel, v => { mapSel = v; }); seg('sizeS', SIZES, () => size, v => { size = v; store('size', v); }); seg('difS', DIFS, () => dif, v => { dif = v; store('dif', v); });
+const seatMode = () => mode === 'seat' && role === 'local';
+function askName(on) { $('nameBox').hidden = !on; keys.clear(); if (on) { $('nameI').value = seatMode() ? cur()?.nm || '' : nick(); $('nameI').focus(); $('nameI').select(); } }
+$('nameB').onclick = () => askName(true); $('nameX').onclick = () => askName(false); $('nameI').onkeydown = e => { if (e.key === 'Escape') askName(false); };
+$('nameBox').querySelector('form').onsubmit = e => {
+  e.preventDefault(); const v = clean($('nameI').value, 10); if (!v) return $('nameI').focus();
+  if (seatMode()) { if (cur()) cur().nm = v; } else { $('nick').value = v; store('nick', v); if (net) { net.send({ nm: v }); if (view === 'lobby') drawLobby(net.peers()); } else for (const t of G?.tanks || []) if (t.o === myId) t.nm = v; }
+  askName(false);
+};
 const dM = seg('mapH', PICK, () => L.m, v => { L = { ...L, m: v }; net.send({ L }); }), dS = seg('sizeH', SIZES, () => L.n, v => { L = { ...L, n: v }; net.send({ L }); }), dD = seg('difH', DIFS, () => L.d, v => { L = { ...L, d: v }; net.send({ L }); });
-if (/^#[a-z0-9]{3,12}$/i.test(location.hash)) { mode = 'online'; $('joinC').value = location.hash.slice(1).toUpperCase(); seg('modeS', [['online', 'Online'], ['bots', 'Versus bots'], ['seat', 'One computer']], () => mode, v => { mode = v; store('mode', v); menuMode(); }); menuMode(); } // opened from an invite link
+function invite(code) { // opened from an invite link: joining that room is the one big choice
+  const on = !!code; $('online').classList.toggle('invited', on); $('cardNew').hidden = $('joinC').hidden = on; $('notInv').hidden = !on;
+  $('joinH').textContent = on ? 'You are invited' : 'Join a friend'; $('joinP').textContent = on ? `Room ${code} is waiting for you.` : 'Type the code your friend sent you.'; $('join').textContent = on ? `Join room ${code}` : 'Join room';
+  if (on) { $('joinC').value = code; mode = 'online'; drawMode(); menuMode(); } else if (location.hash) { history.replaceState(null, '', location.pathname + location.search); $('joinC').value = ''; }
+}
+
+$('notInv').onclick = () => { $('msg').textContent = ''; invite(''); };
 $('nick').value = store('nick') || ''; $('nick').oninput = () => store('nick', $('nick').value);
 function startLocal() {
   leaveNet(); demo = false; const me = { o: 'me', nm: nick() };
@@ -1014,11 +1172,22 @@ function startLocal() {
 $('start').onclick = () => { wake(); startLocal(); };
 $('create').onclick = () => { wake(); const a = 'abcdefghjkmnpqrstuvwxyz23456789'; enter(Array.from({ length: 5 }, () => a[rint(a.length)]).join(''), true); };
 $('join').onclick = () => { wake(); enter($('joinC').value, false); }; $('joinC').onkeydown = e => { if (e.key === 'Enter') $('join').click(); };
+for (const s of [0, 1]) { // rename a team: Enter or clicking away saves, Escape cancels
+  const [label, pen, box] = $('h' + s).children, edit = on => { box.hidden = !on; label.hidden = pen.hidden = on; if (!on && net) drawLobby(net.peers()); };
+  pen.onclick = () => { box.value = L.t[s][1]; box.placeholder = TEAM[s].n + ' team'; edit(true); box.focus(); box.select(); };
+  box.onblur = () => { if (box.hidden) return; if (net && clean(box.value, 14) !== L.t[s][1]) renameTeam(s, box.value); edit(false); };
+  box.onkeydown = e => { if (e.key === 'Enter') box.blur(); else if (e.key === 'Escape') edit(false); };
+}
 $('swap').onclick = () => { autoTeam = false; myTeam = 1 - myTeam; net.send({ tm: myTeam }); drawLobby(net.peers()); };
-$('copy').onclick = () => { const b = $('copy'); navigator.clipboard?.writeText(net.code.toUpperCase()).then(() => { b.lastElementChild.textContent = 'Copied'; setTimeout(() => b.lastElementChild.textContent = 'Copy', 1500); }, () => {}); };
-$('link').onclick = () => { navigator.clipboard?.writeText(`${location.origin}/#${net.code}`).then(() => { $('lmsg').textContent = 'Invite link copied.'; }, () => {}); };
+$('copy').onclick = () => { const b = $('copy'); navigator.clipboard?.writeText(net.code.toUpperCase()).then(() => { b.lastElementChild.textContent = 'Copied'; setTimeout(() => b.lastElementChild.textContent = 'Copy code', 1500); }, () => {}); };
+$('invU').onclick = () => $('invU').select();
+$('link').onclick = async () => { // phones open their share sheet, computers copy
+  const url = inviteUrl(), s = $('link').lastElementChild, done = t => { s.textContent = t; setTimeout(() => s.textContent = 'Copy link', 1800); };
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) try { return await navigator.share({ title: 'Tank War', text: 'Join my Tank War room', url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); done('Link copied'); } catch { $('invU').select(); done(document.execCommand('copy') ? 'Link copied' : 'Copy it by hand'); }
+};
 $('begin').onclick = () => { if (role === 'host') hostStart(); };
-$('leave').onclick = $('quit').onclick = $('home').onclick = () => { leaveNet(); toMenu(); };
+$('leave').onclick = $('quit').onclick = $('home').onclick = () => { leaveNet(); invite(''); toMenu(); };
 $('again').onclick = () => { if (role === 'local') startLocal(); else if (role === 'host') { G = null; net.send({ S: null, L }); show('lobby'); } };
 $('mute').onclick = e => { muted = !muted; store('mute', muted ? '1' : '0'); e.currentTarget.textContent = muted ? 'Sound off' : 'Sound on'; e.currentTarget.blur(); }; $('mute').textContent = muted ? 'Sound off' : 'Sound on';
 const TANK_D = 'M5 31a5 5 0 0 1 0-10l4-1 3-7h5c1-5 5-8 10-8 4 0 7 2 9 5l13-5 3 5-13 6 1 4 4 1a5 5 0 0 1 0 10z';
@@ -1033,12 +1202,15 @@ let lobbySig = '';
 function drawLobby(ps) {
   const host = role === 'host'; $('hostUI').hidden = $('begin').hidden = !host; $('lobby').classList.toggle('guest', !host); if (host) { dS(); dD(); dM(); }
   $('lmsg').textContent = host ? 'Bots fill empty seats automatically.' : hostId ? `${L.n}v${L.n}, ${MAPS[L.m] ? MAPS[L.m].n : 'random'} map. Waiting for the host to start.` : 'Looking for the host. If nobody is here, you become the host in a moment.';
+  if (host && joined && ps.length < 2) $('lmsg').textContent = `Nobody else is in room ${net.code.toUpperCase()}. If you expected a friend, check the code with them.`;
+  for (const s of [0, 1]) { const h = $('h' + s); h.children[0].textContent = teamName(s); h.children[1].hidden = !h.children[2].hidden || !(host || myTeam === s); }
   const list = ps.filter(p => p.presence.nm).map(p => ({ s: p.presence.tm ? 1 : 0, n: String(p.presence.nm).slice(0, 10), you: p.peer === net.id, host: p.peer === hostId })), sig = JSON.stringify([L.n, list]);
   if (sig === lobbySig && $('t0').children.length) return; lobbySig = sig;
   for (const s of [0, 1]) {
     const team = list.filter(p => p.s === s), rows = team.map(p => {
       const li = document.createElement('li'), box = document.createElement('div'), nm = document.createElement('b'), tags = document.createElement('div'); li.className = 'man'; nm.textContent = p.n;
       for (const [on, t] of [[p.you, 'You'], [p.host, 'Host']]) if (on) { const e = document.createElement('span'); e.className = 'tag'; e.textContent = t; tags.append(e); }
+      if (p.you) { const e = document.createElement('button'); e.className = 'tag edit'; e.textContent = 'Edit name'; e.onclick = () => askName(true); tags.append(e); }
       box.append(nm, tags); li.append(seatPic('man', s), box); return li;
     });
     for (let i = team.length; i < L.n; i++) { const li = document.createElement('li'); li.className = 'seat'; li.setAttribute('aria-label', 'Bot'); li.append(seatPic('bot', s)); rows.push(li); }
@@ -1063,10 +1235,13 @@ function mapPic(q, i) { // little picture of each map for its button
 }
 GUNS.slice(0, ARMED).forEach((g, i) => { const b = document.createElement('button'), q = document.createElement('canvas'), n = document.createElement('i'); q.width = q.height = 80; const c = q.getContext('2d'); c.translate(40, 40); icon(c, i, 1.9); b.append(q, n); b.title = `${KEYS[i]}: ${g.n}`; b.setAttribute('aria-label', g.n); b.onclick = () => { b.blur(); pickGun(i); }; $('guns').append(b); });
 let boostHint = false;
-function toggleShop(v = $('shop').hidden) { $('shop').hidden = !v; $('shopB').setAttribute('aria-expanded', v); }
+function toggleZoo(v) { if (v) toggleShop(false); $('zoo').hidden = !v; }
+BEASTS.forEach((a, i) => { if (!i) return; const b = document.createElement('button'), q = document.createElement('canvas'), n = document.createElement('b'), d = document.createElement('span'); q.width = 240; q.height = 150; const c = q.getContext('2d'); c.translate(i === PTERO ? 118 : 120, i === PTERO ? 132 : 136); c.scale(1.9, 1.9); c.strokeStyle = INK; drawBeast(c, { dz: i, rx: 0, up: i === PTERO }, TEAM[0], 1); n.textContent = `${i}. ${a.n}`; d.textContent = a.d; b.append(q, n, d); b.onclick = () => { b.blur(); pickBeast(i); }; $('beasts').append(b); });
+$('zooX').onclick = () => toggleZoo(false);
+function toggleShop(v = $('shop').hidden) { if (v) toggleZoo(false); $('shop').hidden = !v; $('shopB').setAttribute('aria-expanded', v); }
 const pic = (cv, k, s) => { const c = cv.getContext('2d'); c.translate(cv.width / 2, cv.height / 2); icon(c, k, s); };
 { const c = $('shopB').querySelector('canvas').getContext('2d'); c.lineWidth = 4; c.strokeStyle = INK; c.fillStyle = '#fff3a0'; c.beginPath(); c.arc(22, 22, 18, 0, 7); c.fill(); c.stroke(); c.lineWidth = 3; c.beginPath(); c.arc(22, 22, 10, 0, 7); c.stroke(); }
-const SKILLS = [['jump', 'j', `J: jump toward your aim side, uses ${JUMP_FUEL} fuel`, jump], ['boost', 'b', 'B: booster, fly toward your aim', useBoost], ['tele', 't', 'T: teleport to a spot you pick', () => setTele(!tele)], ['auto', 'a', 'F: auto aim, locks on for this turn', autoAim], ['dino', 'd', 'R: become a prehistoric animal for 3 turns', beast], ['giant', 'G', 'G: giant tank and giant bullets for 3 turns', giant], ['sd', 'x', 'X: self-destruct, press twice', boomKey]];
+const SKILLS = [['jump', 'j', `J: jump toward your aim side, uses ${JUMP_FUEL} fuel`, jump], ['boost', 'b', 'B: booster, fly toward your aim', useBoost], ['tele', 't', 'T: teleport to a spot you pick', () => setTele(!tele)], ['auto', 'a', 'F: auto aim, locks on for this turn', autoAim], ['dino', 'd', 'R: choose a prehistoric animal for 3 turns', beast], ['pow', 'v', 'V: animal power, once each turn', usePower], ['giant', 'G', 'G: giant tank and giant bullets for 3 turns', giant], ['sd', 'x', 'X: self-destruct, press twice', boomKey]];
 for (const [id, k, t, go] of SKILLS) { const b = document.createElement('button'), q = document.createElement('canvas'); q.width = q.height = 76; pic(q, k, 1.85); b.id = id; b.title = t; b.setAttribute('aria-label', t.slice(3)); b.append(q, document.createElement('i')); b.onclick = () => { b.blur(); go(); }; $('skills').append(b); }
 SHOP.forEach((s, i) => { const b = document.createElement('button'), q = document.createElement('canvas'), n = document.createElement('span'), p = document.createElement('b'); q.width = q.height = 76; pic(q, iconOf(s.k), 1.8); n.textContent = s.n; p.textContent = s.c + ' coins'; b.append(q, n, p); b.onclick = () => { b.blur(); order(i); }; $('goods').append(b); });
 $('shopB').onclick = e => { e.currentTarget.blur(); toggleShop(); }; $('shopX').onclick = () => toggleShop(false);
@@ -1081,12 +1256,12 @@ function hud() {
   if (my) { const b = (id, v, s) => { $(id + 'B').style.transform = `scaleX(${v})`; $(id + 'T').textContent = s; }, p = mine ? input.p : my.pow; b('life', my.hp / 100, `Life ${my.hp}%`); b('fuel', Math.min(1, my.fuel / 100), `Fuel ${Math.round(my.fuel)}`); b('pow', p, `Power ${Math.round(p * 100)}`);
     [...$('guns').children].forEach((e, i) => { const n = i ? my.ammo[i] : 1; e.disabled = !mine || !n; e.lastChild.textContent = i ? n : '∞'; e.setAttribute('aria-pressed', (mine ? input.w : my.w) === i); }); }
   if (my) { $('shopB').querySelector('span').textContent = my.coins; $('boost').lastElementChild.textContent = my.bo; $('tele').lastElementChild.textContent = my.tp;
-    $('boost').disabled = !mine || !my.bo || !!my.air; $('tele').disabled = !mine || !my.tp || !!my.air; $('jump').disabled = !mine || !!my.air || my.fuel < JUMP_FUEL; $('sd').disabled = !mine; $('auto').lastElementChild.textContent = my.au; $('giant').lastElementChild.textContent = my.gt ? '' : my.gi; $('giant').disabled = !mine || !!my.air || (!my.gt && !my.gi); $('giant').className = my.gt ? 'on' : ''; $('dino').lastElementChild.textContent = my.dz ? '' : my.di; $('dino').disabled = !mine || !!my.air || (!my.dz && !my.di); $('dino').className = my.dz ? 'on' : ''; $('auto').disabled = !mine || (!lock && !my.au); $('auto').className = lock ? 'on' : '';
+    $('boost').disabled = !mine || !my.bo || !!my.air; $('tele').disabled = !mine || !my.tp || !!my.air; $('jump').disabled = !mine || !!my.air || my.fuel < JUMP_FUEL; $('sd').disabled = !mine; $('auto').lastElementChild.textContent = my.au; $('giant').lastElementChild.textContent = my.gt ? '' : my.gi; $('giant').disabled = !mine || !!my.air || (!my.gt && !my.gi); $('giant').className = my.gt ? 'on' : ''; $('dino').lastElementChild.textContent = my.dz ? '' : my.di; $('dino').disabled = !mine || !!my.air || (!my.dz && !my.di); $('dino').className = my.dz ? 'on' : ''; $('pow').hidden = !my.dz || my.dz === PTERO; $('pow').disabled = !mine || !canPower(my); $('pow').className = mine && canPower(my) ? 'on' : ''; $('pow').title = `V: ${BEASTS[my.dz].p}`; $('bu').hidden = $('bd').hidden = my.dz !== PTERO; $('bu').disabled = $('bd').disabled = !mine; $('auto').disabled = !mine || (!lock && !my.au); $('auto').className = lock ? 'on' : '';
     const hot = mine && performance.now() - armed < 3000; $('sd').className = hot ? 'hot' : ''; $('tele').className = tele ? 'on' : '';
-    $('gunN').textContent = hot ? 'Press again to self-destruct' : tele ? 'Click a spot to teleport there' : GUNS[mine ? input.w : my.w].n + (mine && lock ? lock.ok ? ', auto aim on' : ', no clear shot' : ''); if (!$('shop').hidden) [...$('goods').children].forEach((b, i) => { b.disabled = !mine || !canBuy(my, SHOP[i]); }); }
-  const over = G.ph === 'over'; if (over) toggleShop(false); if (over && $('over').hidden) {
-    const seat = mode === 'seat' && role === 'local', w = G.win, m = G.tanks.find(t => t.o === myId); $('res').textContent = w === 2 ? 'Draw' : seat || !m ? `${TEAM[w === 1 ? 1 : 0].n} team wins` : m.s === w ? 'Victory' : 'Defeated';
-    $('resp').textContent = w === 2 ? 'Nobody is left standing.' : `Tanks still standing: ${G.tanks.filter(t => t.hp > 0).length}`; $('over').hidden = false;
+    $('gunN').textContent = hot ? 'Press again to self-destruct' : tele ? 'Click a spot to teleport there' : GUNS[mine ? input.w : my.w].n + (mine && lock ? lock.ok ? ', auto aim on' : ', no clear shot' : '') + (mine && my.dz === PTERO ? '. Fly with W, A, S, D' : mine && canPower(my) ? `. ${BEASTS[my.dz].p}: V` : ''); if (!$('shop').hidden) [...$('goods').children].forEach((b, i) => { b.disabled = !mine || !canBuy(my, SHOP[i]); }); }
+  const over = G.ph === 'over'; if (over) { toggleShop(false); toggleZoo(false); } if (over && $('over').hidden) {
+    const seat = mode === 'seat' && role === 'local', w = G.win, m = G.tanks.find(t => t.o === myId); $('res').textContent = w === 2 ? 'Draw' : seat || !m ? `${teamName(w === 1 ? 1 : 0)} wins` : m.s === w ? 'Victory' : 'Defeated';
+    $('resp').textContent = w === 2 ? 'Nobody is left standing.' : (net ? `${teamName(w === 1 ? 1 : 0)} wins. ` : '') + `Tanks still standing: ${G.tanks.filter(t => t.hp > 0).length}`; $('over').hidden = false;
   }
   if (over) { const wait = role === 'client'; $('again').disabled = wait; $('again').textContent = wait ? 'Waiting for the host' : role === 'host' ? 'Back to the room' : 'Play again'; }
 }
@@ -1105,4 +1280,9 @@ function pump() {
 try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),15)'], { type: 'text/javascript' }))); w.onmessage = pump; w.onerror = () => setInterval(pump, 15); } catch { setInterval(pump, 15); }
 (function frame() { requestAnimationFrame(frame); render(); hud(); })();
 startDemo();
+function fromLink() { // someone opened an invite link: join that room straight away
+  const code = location.hash.slice(1); if (!/^[a-z0-9]{3,12}$/i.test(code) || (net && net.code === code.toLowerCase())) return;
+  if (net) { leaveNet(); toMenu(); } invite(code.toUpperCase()); enter(code, false);
+}
+fromLink(); addEventListener('hashchange', fromLink);
 </script></body></html>

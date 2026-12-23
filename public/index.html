@@ -133,6 +133,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
 }
 #lobby .tag.edit{white-space:nowrap}
 @media(max-height:480px) and (max-width:700px){#bars{gap:3px}#bars div{font-size:10.5px}}
+#back{position:absolute;left:12px;background:var(--sun);font-size:16px;min-height:44px;padding:4px 14px}
 </style></head><body>
 <canvas id="cv" aria-label="Battlefield"></canvas>
 
@@ -140,6 +141,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
   <div id="turn"><span id="who" class="big"></span><span id="clock" class="big"></span></div>
   <div id="topr"><button id="shopB" aria-expanded="false"><canvas width="44" height="44"></canvas><span>0</span> Shop</button><button id="moreB" aria-expanded="false">Menu</button><div id="more"><button id="nameB">Name</button><button id="mute">Sound on</button><button id="full" hidden>Full screen</button><button id="rot" hidden></button><button id="quit">Leave</button></div></div>
   <div id="wx"><span id="wxN"></span><svg id="wxA" viewBox="0 0 34 16" width="34" height="16" aria-hidden="true"><path d="M2 8h22M20 2l10 6-10 6z" fill="#22330f" stroke="#22330f" stroke-width="4" stroke-linejoin="round"/></svg><span id="wxW"></span></div>
+  <button id="back" hidden>Back to tank</button>
   <div id="feed" role="status"></div>
   <div id="shop" hidden><div class="bar"><h2>Shop</h2><button id="shopX">Close</button></div><p>Hit enemies to earn coins: 1 for each point of damage, 25 more for destroying a tank.</p><div id="goods"></div></div>
   <div id="zoo" hidden><div class="bar"><h2>Choose your animal</h2><button id="zooX">Close</button></div><p>Lasts 3 of your turns. Every animal takes less damage and can still shoot.</p><div id="beasts"></div></div>
@@ -173,7 +175,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
     <button id="notInv" hidden>Start my own room instead</button>
   </div>
   <p id="msg" class="err" role="alert"></p>
-  <details><summary>How to play</summary><p class="touch">Hold the arrows to drive. Slide a finger anywhere on the field to aim: further from your tank means more power. Tap Fire to shoot. Bullets and Skills open your items. Pinch to zoom, and slide on the small map to look around. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Wind pushes your shots, and the aim guide does not show it.</p><p class="keys">Drive with A and D, aim with the mouse, click to fire. Pick bullets with the number keys. Skills: J jump, B booster, T teleport, F auto aim, H heal, R prehistoric animal, V animal power, G giant, X self-destruct. Q opens the shop. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Point at the small map to look around, scroll to zoom. Wind pushes your shots, and the aim guide does not show it.</p></details>
+  <details><summary>How to play</summary><p class="touch">Hold the arrows to drive. Slide a finger anywhere on the field to aim: further from your tank means more power. Tap Fire to shoot. Bullets and Skills open your items. Pinch to zoom, and slide on the small map to look around; Back to tank returns. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Wind pushes your shots, and the aim guide does not show it.</p><p class="keys">Drive with A and D, aim with the mouse, click to fire. Pick bullets with the number keys. Skills: J jump, B booster, T teleport, F auto aim, H heal, R prehistoric animal, V animal power, G giant, X self-destruct. Q opens the shop. Drive to a crate or shoot it to collect it. In water you become a submarine: drive into the shore to climb out. Drag on the small map to look around, scroll to zoom. Wind pushes your shots, and the aim guide does not show it.</p></details>
   <button id="rotM" hidden></button>
 </div></div>
 
@@ -399,7 +401,7 @@ function newGame({ n, dif, teams, map = -1 }) { // teams: [[{o,nm}..],[..]]; mis
   }
   resetView();
 }
-function resetView() { fx.length = 0; seen.clear(); flying.clear(); followP = null; followId = 0; autoZ = 1; camKey = ''; pan.x = pan.y = 0; const t = G.tanks[0]; if (t) { cam.x = W / 2; cam.y = 550; } }
+function resetView() { fx.length = 0; seen.clear(); flying.clear(); followP = null; followId = 0; autoZ = 1; camKey = ''; look = false; pan.x = pan.y = 0; const t = G.tanks[0]; if (t) { cam.x = W / 2; cam.y = 550; } }
 const say = s => { G.feed = [G.feed[0] + 1, s]; };
 
 /* ---------- Simulation (runs only on the host) ---------- */
@@ -855,7 +857,7 @@ function watch() { // turn state changes into effects; works the same for host a
     else if (k === 6) for (const s of [-1, 1]) fx.push({ k: 'ring', x: t.x + s * 66, y: t.y - 22, r: 36, t: 0, l: 18 });
     else if (k === 7) { tone(1200, 300, .7, '', .4, true); for (let i = 0; i < 46; i++) fx.push({ k: 'smoke', x: t.x + f * (40 + i * 2), y: t.y - 52 + Math.random() * 12, vx: f * (8 + Math.random() * 18), vy: -1 + Math.random() * 2.6, r: 6, c: i % 3 ? '#7fd0ff' : '#e6f8ff', t: 0, l: 40 }); }
   } }
-  if (G._u !== G.turn) { G._u = G.turn; tele = false; toggleZoo(false); sheet(); lock = null; armed = -1e9; pan.x = pan.y = 0; followP = null; const t = cur(); if (t) { input = { k: G.turn, m: 0, a: t.aim, p: t.pow, w: t.w, f: 0, e: 0, q: [] }; if (myTurn()) tone(660, 880, .15, 'triangle', .2); } }
+  if (G._u !== G.turn) { G._u = G.turn; tele = false; toggleZoo(false); sheet(); lock = null; armed = -1e9; if (mapDrag === null && !dragging) lookEnd(); followP = null; const t = cur(); if (t) { input = { k: G.turn, m: 0, a: t.aim, p: t.pow, w: t.w, f: 0, e: 0, q: [] }; if (myTurn()) tone(660, 880, .15, 'triangle', .2); } }
 }
 
 /* ---------- Input ---------- */
@@ -882,15 +884,15 @@ function goWide() { // Android can really lock the screen sideways, but only in 
 for (const id of ['rot', 'rotM']) $(id).onclick = () => { wide = !wide; store('wide', wide ? '1' : '0'); wideTried = false; if (!wide) { try { screen.orientation?.unlock?.(); } catch {} if (document.fullscreenElement) document.exitFullscreen(); } fitScreen(); };
 fitScreen();
 const cv = $('cv'), cx = cv.getContext('2d'), keys = new Set(); let VW = 0, VH = 0, mouse = null, dragging = null, padDir = 0, padUp = 0;
-let look = false; // true while the pointer is on the minimap
+let look = false, mapDrag = null; const eye = { x: 0, y: 560 }; // look = the player moved the view away from the tank to eye; it stays there until they go back, act, or something happens
 const mini = () => { const mw = Math.min(360, VW * (VW < 560 ? .42 : .3)), s = mw / W; return { mw, mh: H * s, s, x: 12, y: 12 }; };
 const onMini = e => { const m = mini(); return view === 'game' && G && e.target === cv && px(e) >= m.x - 6 && px(e) <= m.x + m.mw + 6 && py(e) >= m.y - 8 && py(e) <= m.y + m.mh + (e.pointerType === 'mouse' ? 0 : 14); };
-const lookAt = e => { const m = mini(), t = cur(); look = true; pan.x = (px(e) - m.x) / m.s - (t ? t.x : W / 2); pan.y = 0; };
-const lookEnd = () => { if (look) { look = false; if (!tele) pan.x = pan.y = 0; } };
+const lookAt = e => { const m = mini(); look = true; mouse = null; eye.x = clamp((px(e) - m.x) / m.s, 0, W); eye.y = 560; };
+const lookEnd = () => { look = false; mapDrag = null; pan.x = pan.y = 0; };
 const myTurn = () => !!G && !demo && view === 'game' && G.ph === 'aim' && cur()?.o === myId;
 const KEYS = '1234567890-=';
-const doFire = () => { if (tele) return; if (myTurn() && !input.f) { if (lock) { input.a = lock.a; input.p = lock.p; } input.f = 1; } };
-const order = a => { if (myTurn() && !input.f && input.q.length < 40) input.q = [...input.q, a]; };
+const doFire = () => { if (tele) return; if (myTurn() && !input.f) { if (look) lookEnd(); if (lock) { input.a = lock.a; input.p = lock.p; } input.f = 1; } };
+const order = a => { if (myTurn() && look) lookEnd(); if (myTurn() && !input.f && input.q.length < 40) input.q = [...input.q, a]; };
 const useBoost = () => { if (myTurn() && cur().bo > 0 && !cur().air) order(USE_BOOST); };
 const jump = () => { if (myTurn() && !cur().air && cur().fuel >= JUMP_FUEL) order(DO_JUMP); };
 const giant = () => { if (myTurn() && cur().gi > 0 && !cur().gt && !cur().air) order(DO_GIANT); };
@@ -902,7 +904,7 @@ let lock = null; // auto aim: { a, p, key, ok } while it is on, for the rest of 
 const solve = t => { const s = bestShot(t, input.w, 1); lock = { a: s.a, p: s.p, ok: s.v < 60, key: input.w + ':' + Math.round(t.x / 4) + ':' + Math.round(t.y / 8) + ':' + t.gt }; };
 const autoAim = () => { const t = cur(); if (myTurn() && !lock && t.au > 0 && !t.air) { order(DO_AUTO); solve(t); } };
 let tele = false, armed = -1e9; // tele = choosing a teleport spot; armed = time of the first self-destruct press
-const setTele = v => { tele = v && myTurn() && cur().tp > 0 && !cur().air; if (!tele) pan.x = pan.y = 0; toggleShop(false); };
+const setTele = v => { tele = v && myTurn() && cur().tp > 0 && !cur().air; if (!tele && !mapDrag) lookEnd(); toggleShop(false); };
 const boomKey = () => { if (!myTurn()) return; if (performance.now() - armed < 3000) { armed = -1e9; order(DO_BOOM); } else armed = performance.now(); };
 const field = e => ({ x: (e.x - VW / 2) / cam.z + cam.x, y: (e.y - VH / 2) / cam.z + cam.y });
 const pickGun = i => { if (myTurn() && (i === 0 || cur().ammo[i] > 0)) input.w = i; };
@@ -910,6 +912,7 @@ function readInput() {
   if (!myTurn()) return; const t = cur();
   const l = keys.has('a') || keys.has('arrowleft'), r = keys.has('d') || keys.has('arrowright'); input.m = padDir || (r ? 1 : 0) - (l ? 1 : 0);
   input.v = padUp || (keys.has('s') || keys.has('arrowdown') ? 1 : 0) - (keys.has('w') || keys.has('arrowup') ? 1 : 0);
+  if (look && !tele && mapDrag === null && (input.m || input.v)) lookEnd(); // driving brings the view back
   if (lock) { // re-aim after driving or changing bullets
     if (!t.air && ticks % 12 === 0 && lock.key !== input.w + ':' + Math.round(t.x / 4) + ':' + Math.round(t.y / 8) + ':' + t.gt) solve(t);
     input.a = r3(input.a + Math.atan2(Math.sin(lock.a - input.a), Math.cos(lock.a - input.a)) * .25); input.p = r3(input.p + (lock.p - input.p) * .25);
@@ -935,19 +938,24 @@ function touchEnd(e) {
 }
 cv.addEventListener('pointerdown', e => {
   sheet();
-  if (e.pointerType !== 'mouse') { touches.set(e.pointerId, { x: px(e), y: py(e) }); if (touches.size === 2) { aim0 = dragging = mouse = null; pinch = { ...spread(), z: userZ, px: pan.x, py: pan.y }; } if (touches.size > 1) return; }
+  if (e.pointerType !== 'mouse') { touches.set(e.pointerId, { x: px(e), y: py(e) }); if (touches.size === 2) { aim0 = dragging = mouse = mapDrag = null; pinch = { ...spread(), z: userZ, px: pan.x, py: pan.y }; } if (touches.size > 1) return; }
   wake(); document.activeElement?.blur?.();
   if (!$('shop').hidden || !$('zoo').hidden) { toggleZoo(false); return toggleShop(false); }
-  if (onMini(e)) return lookAt(e);
-  if (e.button > 0) { dragging = { x: px(e), y: py(e), px: pan.x, py: pan.y }; return; }
-  if (e.pointerType !== 'mouse' && !myTurn()) { dragging = { x: px(e), y: py(e), px: pan.x, py: pan.y }; return; }
+  if (onMini(e)) { mapDrag = e.pointerId; return lookAt(e); }
+  const grab = () => { if (!look) { eye.x = cam.x; eye.y = cam.y; look = true; } dragging = { x: px(e), y: py(e), px: eye.x, py: eye.y }; };
+  if (e.button > 0) return grab();
+  if (!myTurn()) return grab();
+  if (look && !tele) return lookEnd(); // first tap comes back to your tank, so it never fires by accident
   if (e.pointerType !== 'mouse' && !tele) { aim0 = { id: e.pointerId, x: px(e), y: py(e) }; return; }
   mouse = { x: px(e), y: py(e) };
   if (tele) { const q = field(mouse), s = spot(q.x, q.y); if (s.ok) { order([DO_TELE, s.x, s.y]); setTele(false); } if (e.pointerType !== 'mouse') mouse = null; return; }
   readInput(); if (e.pointerType === 'mouse' && camReady) doFire();
 });
-addEventListener('pointermove', e => { if (e.target === cv) boostHint = false; if (touchMove(e)) return; if (!dragging && onMini(e)) return lookAt(e); lookEnd(); if (dragging) { pan.x = dragging.px - (px(e) - dragging.x) * 2 / cam.z; pan.y = dragging.py - (py(e) - dragging.y) / cam.z; } else if (e.target === cv && e.pointerType === 'mouse') mouse = { x: px(e), y: py(e) }; });
-for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { touchEnd(e); if (e.pointerId === padId || e.pointerType === 'mouse') { padDir = padUp = 0; padId = null; } if (dragging && !tele) pan.x = pan.y = 0; if (e.pointerType !== 'mouse') lookEnd(); dragging = null; });
+addEventListener('pointermove', e => {
+  if (e.target === cv) boostHint = false; if (mapDrag === e.pointerId) return lookAt(e); if (touchMove(e)) return; // the map keeps following even when the finger slides off it
+  if (dragging) { eye.x = dragging.px - (px(e) - dragging.x) / cam.z; eye.y = dragging.py - (py(e) - dragging.y) / cam.z; } else if (e.target === cv && e.pointerType === 'mouse') mouse = { x: px(e), y: py(e) };
+});
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { touchEnd(e); if (e.pointerId === padId || e.pointerType === 'mouse') { padDir = padUp = 0; padId = null; } if (mapDrag === e.pointerId) mapDrag = null; dragging = null; });
 cv.addEventListener('contextmenu', e => e.preventDefault()); $('hud').addEventListener('contextmenu', e => e.preventDefault()); addEventListener('gesturestart', e => e.preventDefault()); // no page zoom or long-press menus while playing
 cv.addEventListener('wheel', e => { e.preventDefault(); userZ = clamp(userZ * (e.deltaY > 0 ? .9 : 1.1), .4, 1.7); }, { passive: false });
 addEventListener('keydown', e => {
@@ -959,6 +967,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => { keys.clear(); padDir = 0; });
 for (const [id, d] of [['bu', -1], ['bd', 1]]) $(id).addEventListener('pointerdown', e => { wake(); e.preventDefault(); padUp = d; padId = e.pointerId; });
 for (const [id, d] of [['bl', -1], ['br', 1]]) $(id).addEventListener('pointerdown', e => { wake(); e.preventDefault(); padDir = d; padId = e.pointerId; });
+$('back').onclick = () => { $('back').blur(); lookEnd(); };
 $('fire').onclick = e => { e.currentTarget.blur(); doFire(); }; $('pass').onclick = e => { e.currentTarget.blur(); if (myTurn()) input.e = 1; };
 
 /* ---------- Drawing ---------- */
@@ -1196,14 +1205,16 @@ function render() {
   autoZ += (wantZ - autoZ) * ease(p ? .12 : .07); cam.z = base * autoZ;
   const hw = VW / cam.z / 2, hh = VH / cam.z / 2, f = followP || (t ? { x: t.rx, y: t.ry - 60 } : { x: W / 2, y: 550 });
   const fy = p ? clamp(600, p.ry - hh * .55, p.ry + hh * .55) : f.y;
-  const tx = hw * 2 > W ? W / 2 : clamp(f.x + pan.x, hw, W - hw), dock = view === 'game' && compact.matches ? dockH * (VH <= 480 ? .3 : 1) : 0, // upright phones: keep the tank above the buttons
-    ty = Math.min(fy + pan.y + dock / 2 / cam.z, H + 40 - hh + (view === 'game' ? Math.max(dock, t?.sub ? 230 : 66) / cam.z : 0));
+  if (p && look && mapDrag === null && !dragging) lookEnd(); // a shot is flying: watch it
+  if (look) { eye.x = hw * 2 > W ? W / 2 : clamp(eye.x, hw, W - hw); eye.y = clamp(eye.y, Math.min(hh - 200, 560), H + 40); }
+  const tx = look ? eye.x : hw * 2 > W ? W / 2 : clamp(f.x + pan.x, hw, W - hw), dock = view === 'game' && compact.matches ? dockH * (VH <= 480 ? .3 : 1) : 0, // upright phones: keep the tank above the buttons
+    ty = Math.min(look ? eye.y : fy + pan.y + dock / 2 / cam.z, H + 40 - hh + (view === 'game' ? Math.max(dock, t?.sub ? 230 : 66) / cam.z : 0));
   // move together with the target, then ease away whatever distance is left
-  const key = (p ? 'p' + p.id : followP ? 'blast' : 't' + G.cur) + (look ? 'L' : dragging ? 'D' : '');
+  const key = look ? 'look' : p ? 'p' + p.id : followP ? 'blast' : 't' + G.cur;
   if (key === camKey && !look) { cam.x += tx - camT.x; cam.y += ty - camT.y; }
   camKey = key; camT.x = tx; camT.y = ty;
-  const e = ease(dragging ? .5 : p || myTurn() ? .16 : .1); cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e;
-  camReady = !followP && Math.hypot(tx - cam.x, ty - cam.y) < 60 && Math.abs(autoZ - 1) < .04;
+  const e = ease(dragging ? .5 : look ? .2 : p || myTurn() ? .16 : .1); cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e;
+  camReady = !followP && !look && Math.hypot(tx - cam.x, ty - cam.y) < 60 && Math.abs(autoZ - 1) < .04;
   backdrop(c);
   shake *= .86; const sx = (Math.random() - .5) * shake * .4, sy = (Math.random() - .5) * shake;
   c.setTransform(dpr * cam.z, 0, 0, dpr * cam.z, dpr * (VW / 2 - cam.x * cam.z + sx), dpr * (VH / 2 - cam.y * cam.z + sy));
@@ -1359,7 +1370,7 @@ SHOP.forEach((s, i) => { const b = document.createElement('button'), q = documen
 $('shopB').onclick = e => { e.currentTarget.blur(); toggleShop(); }; $('shopX').onclick = () => toggleShop(false);
 $('boost').onpointerenter = () => { boostHint = true; }; $('boost').onpointerleave = () => { boostHint = false; };
 function hud() {
-  if (view !== 'game' || !G) return; dockH = $('dock').offsetHeight; const t = cur(), mine = myTurn(), my = mine ? t : G.tanks.find(t => t.o === myId && t.hp > 0) || G.tanks.find(t => t.o === myId);
+  if (view !== 'game' || !G) return; dockH = $('dock').offsetHeight; if ($('back').hidden === look) { $('back').hidden = !look; $('back').style.top = Math.round(mini().y + mini().mh + 48) + 'px'; } const t = cur(), mine = myTurn(), my = mine ? t : G.tanks.find(t => t.o === myId && t.hp > 0) || G.tanks.find(t => t.o === myId);
   $('who').textContent = !t ? 'Get ready' : mine ? (mode === 'seat' && role === 'local' ? t.nm + ', your turn' : 'Your turn') : t.nm + "'s turn"; $('who').style.color = t ? TEAM[t.s].d : '';
   const s = Math.ceil(G.time / 60); $('clock').textContent = G.ph === 'aim' ? s : ''; $('clock').className = 'big' + (s <= 5 ? ' low' : '');
   const wn = Math.round(Math.abs(G.wx[1]) * 1000); $('wxN').textContent = sky().n; $('wxW').textContent = wn ? 'Wind ' + wn : 'No wind'; $('wxA').style.display = wn ? '' : 'none'; $('wxA').style.transform = G.wx[1] < 0 ? 'scaleX(-1)' : '';
